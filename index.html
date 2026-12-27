@@ -1,0 +1,1951 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Sigarasız 2027" />
+  <meta name="theme-color" content="#0f1419" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
+  <link rel="icon" type="image/png" sizes="512x512" href="./icon-512.png" />
+  <title>Sigarasız 2027 • Ece &amp; Faruk</title>
+  <style>
+    :root {
+      --bg: #0f1419;
+      --bg-elev: #171f28;
+      --bg-card: #1d2733;
+      --bg-soft: #253242;
+      --border: rgba(148, 163, 184, 0.14);
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --green: #34d399;
+      --green-soft: rgba(52, 211, 153, 0.14);
+      --ece: #f472b6;
+      --ece-soft: rgba(244, 114, 182, 0.14);
+      --faruk: #60a5fa;
+      --faruk-soft: rgba(96, 165, 250, 0.14);
+      --amber: #fbbf24;
+      --amber-soft: rgba(251, 191, 36, 0.14);
+      --red: #f87171;
+      --red-soft: rgba(248, 113, 113, 0.14);
+      --radius: 18px;
+      --nav-h: 70px;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+      line-height: 1.45;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    body {
+      padding-bottom: calc(var(--nav-h) + env(safe-area-inset-bottom) + 18px);
+      background-image:
+        radial-gradient(ellipse at 10% -10%, rgba(52, 211, 153, 0.10), transparent 45%),
+        radial-gradient(ellipse at 90% 0%, rgba(244, 114, 182, 0.08), transparent 40%);
+    }
+
+    .app {
+      max-width: 560px;
+      margin: 0 auto;
+      padding: calc(14px + env(safe-area-inset-top)) 14px 12px;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .brand p {
+      margin: 2px 0 0;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .sync-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      font-size: 0.72rem;
+      color: var(--muted);
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--amber);
+    }
+    .sync-pill.live .dot { background: var(--green); box-shadow: 0 0 8px var(--green); }
+    .sync-pill.err .dot { background: var(--red); }
+
+    .who-switch {
+      display: flex;
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 2px;
+    }
+    .who-btn {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .who-btn.active[data-who="ece"] { background: var(--ece-soft); color: var(--ece); }
+    .who-btn.active[data-who="faruk"] { background: var(--faruk-soft); color: var(--faruk); }
+
+    .tab-pane { display: none; animation: fadeIn 0.2s ease; }
+    .tab-pane.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 15px;
+      margin-bottom: 12px;
+    }
+    .card.pulse {
+      border-color: rgba(52, 211, 153, 0.55);
+      box-shadow: 0 0 0 1px rgba(52, 211, 153, 0.25), 0 8px 24px rgba(52, 211, 153, 0.08);
+    }
+
+    .card-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .hero-countdown {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .hero-time {
+      font-size: 1.65rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.02em;
+    }
+    .hero-sub {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .badge {
+      padding: 4px 9px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+    }
+    .badge-green { background: var(--green-soft); color: var(--green); }
+    .badge-amber { background: var(--amber-soft); color: var(--amber); }
+    .badge-red { background: var(--red-soft); color: var(--red); }
+
+    .duo-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .person-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 13px;
+    }
+    .person-card.ece { border-top: 3px solid var(--ece); }
+    .person-card.faruk { border-top: 3px solid var(--faruk); }
+    .person-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+    .person-name { font-weight: 800; font-size: 0.95rem; }
+    .person-card.ece .person-name { color: var(--ece); }
+    .person-card.faruk .person-name { color: var(--faruk); }
+    .person-status {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 7px;
+      border-radius: 999px;
+      background: var(--bg-soft);
+      color: var(--muted);
+    }
+    .person-status.clean { background: var(--green-soft); color: var(--green); }
+    .person-status.slip { background: var(--red-soft); color: var(--red); }
+    .person-big {
+      font-size: 1.35rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+    .person-meta {
+      font-size: 0.74rem;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    .btn-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .btn {
+      border: 0;
+      border-radius: 13px;
+      padding: 12px 14px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      transition: transform 0.08s ease, opacity 0.15s ease;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-full { width: 100%; }
+    .btn-primary {
+      background: linear-gradient(135deg, #10b981, #34d399);
+      color: #052e16;
+    }
+    .btn-primary.checked {
+      background: var(--green-soft);
+      color: var(--green);
+      border: 1px solid rgba(52, 211, 153, 0.35);
+    }
+    .btn-secondary {
+      background: var(--bg-soft);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-wa {
+      background: rgba(37, 211, 102, 0.14);
+      color: #4ade80;
+      border: 1px solid rgba(37, 211, 102, 0.32);
+    }
+    .btn-danger {
+      background: var(--red-soft);
+      color: var(--red);
+      border: 1px solid rgba(248, 113, 113, 0.3);
+    }
+    .btn-sm { padding: 8px 11px; font-size: 0.78rem; border-radius: 10px; }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+    .kpi {
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 11px 8px;
+      text-align: center;
+    }
+    .kpi-val {
+      font-size: 1.05rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      color: var(--text);
+    }
+    .kpi-val.money { color: var(--amber); }
+    .kpi-val.green { color: var(--green); }
+    .kpi-lbl {
+      font-size: 0.68rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .feed-list { display: flex; flex-direction: column; gap: 8px; }
+    .feed-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--bg-elev);
+      padding: 9px 11px;
+      border-radius: 12px;
+      font-size: 0.8rem;
+    }
+    .feed-left { display: flex; align-items: center; gap: 8px; min-width: 0; }
+    .feed-text { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .feed-time { color: var(--muted); font-size: 0.72rem; white-space: nowrap; }
+
+    .cal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+    .cal-title { font-size: 1.05rem; font-weight: 800; }
+    .icon-btn {
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      color: var(--text);
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+    .cal-weekdays, .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 5px;
+    }
+    .cal-weekdays div {
+      text-align: center;
+      font-size: 0.7rem;
+      color: var(--muted);
+      font-weight: 700;
+      padding-bottom: 4px;
+    }
+    .cal-day {
+      aspect-ratio: 1;
+      border-radius: 11px;
+      background: var(--bg-elev);
+      border: 1px solid transparent;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--text);
+    }
+    .cal-day.empty { background: transparent; cursor: default; }
+    .cal-day.today { border-color: var(--amber); }
+    .cal-day.joint { background: rgba(52, 211, 153, 0.16); border-color: rgba(52, 211, 153, 0.42); }
+    .cal-dots { display: flex; gap: 3px; height: 6px; }
+    .cal-dot { width: 6px; height: 6px; border-radius: 50%; background: rgba(148, 163, 184, 0.25); }
+    .cal-dot.ece-clean { background: var(--ece); }
+    .cal-dot.faruk-clean { background: var(--faruk); }
+    .cal-dot.slip { background: var(--red); }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 12px;
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+    .legend span { display: inline-flex; align-items: center; gap: 5px; }
+
+    .reward-item {
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 9px;
+    }
+    .reward-item.done {
+      border-color: rgba(52, 211, 153, 0.4);
+      background: rgba(52, 211, 153, 0.06);
+    }
+    .reward-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .reward-month {
+      font-size: 0.75rem;
+      font-weight: 800;
+      color: var(--amber);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .reward-inputs {
+      display: grid;
+      grid-template-columns: 1fr 94px;
+      gap: 7px;
+      margin-bottom: 8px;
+    }
+    .progress-bar {
+      height: 7px;
+      background: var(--bg-soft);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--amber), var(--green));
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+    .reward-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.72rem;
+      color: var(--muted);
+      margin-top: 5px;
+    }
+
+    label.field-lbl {
+      display: block;
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-bottom: 4px;
+      font-weight: 600;
+    }
+    input, textarea, select {
+      width: 100%;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 9px 11px;
+      font-size: 0.88rem;
+      font-family: inherit;
+    }
+    input:focus, textarea:focus, select:focus {
+      outline: none;
+      border-color: var(--green);
+    }
+    .form-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+      margin-bottom: 9px;
+    }
+    .field { margin-bottom: 9px; }
+
+    .trigger-row { margin-bottom: 9px; }
+    .trigger-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      margin-bottom: 4px;
+    }
+
+    nav.bottom-nav {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(15, 20, 25, 0.92);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-top: 1px solid var(--border);
+      padding: 6px 8px calc(8px + env(safe-area-inset-bottom));
+      z-index: 40;
+    }
+    .nav-inner {
+      max-width: 560px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 4px;
+    }
+    .nav-btn {
+      background: transparent;
+      border: 0;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      padding: 6px 2px;
+      border-radius: 12px;
+      font-size: 0.68rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .nav-btn span.ico { font-size: 1.15rem; line-height: 1; }
+    .nav-btn.active { color: var(--green); background: var(--green-soft); }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.65);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 80;
+      padding: 12px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      width: 100%;
+      max-width: 520px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 18px;
+      margin-bottom: env(safe-area-inset-bottom);
+      animation: slideUp 0.2s ease;
+    }
+    @keyframes slideUp { from { transform: translateY(24px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+    .modal-head h3 { margin: 0; font-size: 1.05rem; }
+
+    .chip-group { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 12px; }
+    .chip {
+      padding: 7px 12px;
+      border-radius: 999px;
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .chip.active { background: var(--green-soft); border-color: var(--green); color: var(--green); }
+
+    .breath-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 14px 0 10px;
+    }
+    .breath-circle {
+      width: 148px;
+      height: 148px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(52, 211, 153, 0.35), rgba(52, 211, 153, 0.08));
+      border: 2px solid var(--green);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: transform 3.8s ease-in-out;
+      margin-bottom: 16px;
+    }
+    .breath-circle.expand { transform: scale(1.22); }
+    .breath-circle.shrink { transform: scale(0.92); }
+    .breath-phase { font-size: 1rem; font-weight: 800; color: var(--green); }
+    .breath-sec { font-size: 1.6rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+
+    .toast {
+      position: fixed;
+      top: calc(14px + env(safe-area-inset-top));
+      left: 50%;
+      transform: translateX(-50%) translateY(-120px);
+      background: #10b981;
+      color: #052e16;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+      transition: transform 0.25s ease;
+      z-index: 120;
+      max-width: calc(100vw - 28px);
+      text-align: center;
+    }
+    .toast.show { transform: translateX(-50%) translateY(0); }
+
+    .helper { font-size: 0.74rem; color: var(--muted); }
+    .mt-8 { margin-top: 8px; }
+    .divider { height: 1px; background: var(--border); margin: 12px 0; }
+    .empty-msg { font-size: 0.8rem; color: var(--muted); text-align: center; padding: 14px 4px; }
+  </style>
+</head>
+<body>
+  <div id="toast" class="toast"></div>
+
+  <div class="app">
+    <header>
+      <div class="brand">
+        <h1>Sigarasız 2027</h1>
+        <p id="headerSub">Ece &amp; Faruk • Ortak Takip</p>
+      </div>
+      <div class="header-right">
+        <button id="syncPill" class="sync-pill" type="button" title="Ayarlar">
+          <span class="dot"></span>
+          <span id="syncText">Yerel Mod</span>
+        </button>
+        <div class="who-switch">
+          <button class="who-btn" type="button" data-who="ece">Ece</button>
+          <button class="who-btn" type="button" data-who="faruk">Faruk</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- BUGÜN -->
+    <section id="tab-today" class="tab-pane active">
+      <div id="ritualCard" class="card">
+        <div class="card-title">
+          <span id="ritualLabel">🌙 Gece 23:00 Ritüeli</span>
+          <span id="ritualBadge" class="badge badge-amber">Hazırlık</span>
+        </div>
+        <div class="hero-countdown">
+          <div>
+            <div id="countdownText" class="hero-time">--:--:--</div>
+            <div id="countdownSub" class="hero-sub">Bugünün tikini atmaya kalan süre</div>
+          </div>
+          <div id="jointBadge" class="badge badge-green">0 Ortak Gün</div>
+        </div>
+        <div class="btn-row">
+          <button id="btnCheckToday" class="btn btn-primary" type="button">✅ Sigarasız İşaretle</button>
+          <button id="btnCravingOpen" class="btn btn-secondary" type="button">💪 İsteği Atlattım</button>
+        </div>
+        <div class="btn-row">
+          <button id="btnShareWA" class="btn btn-wa btn-sm" type="button">💬 WhatsApp'tan Haber Ver</button>
+          <button id="btnBreathOpen" class="btn btn-secondary btn-sm" type="button">🫁 4-4-4 Nefes Al</button>
+        </div>
+      </div>
+
+      <div class="duo-grid">
+        <div class="person-card ece">
+          <div class="person-head">
+            <span class="person-name">Ece</span>
+            <span id="eceTodayStatus" class="person-status">Bekliyor</span>
+          </div>
+          <div id="eceStreak" class="person-big">0 gün</div>
+          <div id="eceMiniMeta" class="person-meta">0 TL • 0 direniş</div>
+        </div>
+        <div class="person-card faruk">
+          <div class="person-head">
+            <span class="person-name">Faruk</span>
+            <span id="farukTodayStatus" class="person-status">Bekliyor</span>
+          </div>
+          <div id="farukStreak" class="person-big">0 gün</div>
+          <div id="farukMiniMeta" class="person-meta">0 TL • 0 direniş</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <span>Toplam İlerleme</span>
+          <span id="todayDateLbl" class="helper"></span>
+        </div>
+        <div class="kpi-grid">
+          <div class="kpi">
+            <div id="kpiTotalMoney" class="kpi-val money">0 TL</div>
+            <div class="kpi-lbl">Ortak Birikim</div>
+          </div>
+          <div class="kpi">
+            <div id="kpiAvoided" class="kpi-val green">0</div>
+            <div class="kpi-lbl">İçilmeyen Dal</div>
+          </div>
+          <div class="kpi">
+            <div id="kpiCravings" class="kpi-val">0</div>
+            <div class="kpi-lbl">Atlatılan İstek</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <span>Son Hareketler</span>
+          <span id="lastSyncLbl" class="helper">Canlı akış</span>
+        </div>
+        <div id="feedList" class="feed-list"></div>
+      </div>
+    </section>
+
+    <!-- TAKVİM -->
+    <section id="tab-calendar" class="tab-pane">
+      <div class="card">
+        <div class="cal-header">
+          <button id="calPrev" class="icon-btn" type="button">‹</button>
+          <div id="calTitle" class="cal-title">Ocak 2027</div>
+          <button id="calNext" class="icon-btn" type="button">›</button>
+        </div>
+        <div class="cal-weekdays">
+          <div>Pt</div><div>Sa</div><div>Ça</div><div>Pe</div><div>Cu</div><div>Ct</div><div>Pa</div>
+        </div>
+        <div id="calGrid" class="cal-grid"></div>
+        <div class="legend">
+          <span><i class="cal-dot ece-clean"></i> Ece temiz</span>
+          <span><i class="cal-dot faruk-clean"></i> Faruk temiz</span>
+          <span><i class="cal-dot slip"></i> Kayma</span>
+          <span>Yeşil kutu = İkiniz de temiz</span>
+        </div>
+      </div>
+      <div class="helper" style="text-align:center;">Bir güne dokunarak ikinizin durumunu veya gün notunu güncelleyebilirsin.</div>
+    </section>
+
+    <!-- ÖDÜLLER -->
+    <section id="tab-rewards" class="tab-pane">
+      <div class="card">
+        <div class="card-title">
+          <span>2027 Aylık Ödül Planı</span>
+          <span id="rewardDoneCount" class="badge badge-green">0/12</span>
+        </div>
+        <p class="helper" style="margin:0 0 10px;">
+          Her ayın birikimi ikinizin o aydaki temiz günlerinden otomatik hesaplanır. Ödül adını ve hedef tutarı istediğin gibi değiştir.
+        </p>
+        <div id="rewardList"></div>
+      </div>
+    </section>
+
+    <!-- ANALİZ -->
+    <section id="tab-analysis" class="tab-pane">
+      <div class="card">
+        <div class="card-title">
+          <span>2027 Aylık Temiz Günler</span>
+          <span class="helper"><span style="color:var(--ece);">● Ece</span> &nbsp; <span style="color:var(--faruk);">● Faruk</span></span>
+        </div>
+        <svg id="monthChart" viewBox="0 0 360 175" width="100%" height="175" role="img" aria-label="Aylık temiz gün grafiği"></svg>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span>Yıllık Tasarruf Projeksiyonu</span></div>
+        <div class="kpi-grid">
+          <div class="kpi">
+            <div id="projEce" class="kpi-val" style="color:var(--ece);">0 TL</div>
+            <div class="kpi-lbl">Ece / Yıl</div>
+          </div>
+          <div class="kpi">
+            <div id="projFaruk" class="kpi-val" style="color:var(--faruk);">0 TL</div>
+            <div class="kpi-lbl">Faruk / Yıl</div>
+          </div>
+          <div class="kpi">
+            <div id="projTotal" class="kpi-val money">0 TL</div>
+            <div class="kpi-lbl">Ortak / Yıl</div>
+          </div>
+        </div>
+        <div class="helper mt-8" style="text-align:center;" id="dailyCostLine"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span>İstek Tetikleyicileri</span></div>
+        <div id="triggerBars"></div>
+      </div>
+    </section>
+
+    <!-- AYARLAR -->
+    <section id="tab-settings" class="tab-pane">
+      <div class="card">
+        <div class="card-title"><span>Sigara Bilgileri (Ece)</span></div>
+        <div class="field">
+          <label class="field-lbl">Marka</label>
+          <input id="eceBrand" type="text" placeholder="Örn: Parliament" />
+        </div>
+        <div class="form-grid-2">
+          <div>
+            <label class="field-lbl">Paket Fiyatı (TL)</label>
+            <input id="ecePrice" type="number" min="0" step="1" />
+          </div>
+          <div>
+            <label class="field-lbl">Paketteki Dal</label>
+            <input id="ecePackSize" type="number" min="1" step="1" />
+          </div>
+        </div>
+        <div class="field">
+          <label class="field-lbl">Günlük İçilen Adet (dal)</label>
+          <input id="eceDaily" type="number" min="0" step="1" />
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span>Sigara Bilgileri (Faruk)</span></div>
+        <div class="field">
+          <label class="field-lbl">Marka</label>
+          <input id="farukBrand" type="text" placeholder="Örn: Marlboro" />
+        </div>
+        <div class="form-grid-2">
+          <div>
+            <label class="field-lbl">Paket Fiyatı (TL)</label>
+            <input id="farukPrice" type="number" min="0" step="1" />
+          </div>
+          <div>
+            <label class="field-lbl">Paketteki Dal</label>
+            <input id="farukPackSize" type="number" min="1" step="1" />
+          </div>
+        </div>
+        <div class="field">
+          <label class="field-lbl">Günlük İçilen Adet (dal)</label>
+          <input id="farukDaily" type="number" min="0" step="1" />
+        </div>
+        <button id="btnSaveProfiles" class="btn btn-primary btn-full" type="button">Bilgileri Kaydet</button>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <span>Canlı Eşleşme (Firebase Firestore)</span>
+          <span id="fbStateTag" class="badge badge-amber">Yerel Mod</span>
+        </div>
+        <div class="field">
+          <label class="field-lbl">Ortak Oda Kodu (İkinizde de aynı olmalı)</label>
+          <input id="roomCodeInput" type="text" placeholder="Örn: ecefaruk2027" />
+        </div>
+        <div class="field">
+          <label class="field-lbl">Firebase Config Yapıştır (JSON veya const firebaseConfig = {...})</label>
+          <textarea id="fbConfigPaste" rows="5" placeholder='{"apiKey":"...","authDomain":"...","projectId":"...","appId":"..."}'></textarea>
+        </div>
+        <div class="btn-row">
+          <button id="btnSaveFB" class="btn btn-primary btn-sm" type="button">Kaydet &amp; Bağlan</button>
+          <button id="btnDisconnectFB" class="btn btn-secondary btn-sm" type="button">Yerel Moda Dön</button>
+        </div>
+        <p class="helper mt-8" style="margin-bottom:0;">
+          Firebase Console &gt; Proje Ayarları &gt; Web uygulaması kısmındaki config kodunu yukarı yapıştırmanız yeterli; bu cihaza kaydedilir ve iki telefon canlı eşleşir.
+        </p>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span>Yedekleme</span></div>
+        <div class="btn-row">
+          <button id="btnExport" class="btn btn-secondary btn-sm" type="button">⬇️ JSON İndir</button>
+          <button id="btnImportTrigger" class="btn btn-secondary btn-sm" type="button">⬆️ Yedek Yükle</button>
+        </div>
+        <input id="importFile" type="file" accept="application/json" style="display:none;" />
+        <div class="divider"></div>
+        <button id="btnReset" class="btn btn-danger btn-full btn-sm" type="button">Bu Cihazdaki Yerel Veriyi Sıfırla</button>
+      </div>
+    </section>
+  </div>
+
+  <!-- ALT NAV -->
+  <nav class="bottom-nav">
+    <div class="nav-inner">
+      <button class="nav-btn active" type="button" data-tab="today"><span class="ico">🌙</span>Bugün</button>
+      <button class="nav-btn" type="button" data-tab="calendar"><span class="ico">📅</span>Takvim</button>
+      <button class="nav-btn" type="button" data-tab="rewards"><span class="ico">🎁</span>Ödüller</button>
+      <button class="nav-btn" type="button" data-tab="analysis"><span class="ico">📊</span>Analiz</button>
+      <button class="nav-btn" type="button" data-tab="settings"><span class="ico">⚙️</span>Ayarlar</button>
+    </div>
+  </nav>
+
+  <!-- MODAL: İSTEK KAYDI -->
+  <div id="cravingModal" class="modal-backdrop">
+    <div class="modal">
+      <div class="modal-head">
+        <h3>💪 İsteği Atlattım</h3>
+        <button class="icon-btn" type="button" data-close="cravingModal">✕</button>
+      </div>
+      <div class="helper" style="margin-bottom:8px;">Neyden sonra geldi?</div>
+      <div id="triggerChips" class="chip-group">
+        <button class="chip active" type="button" data-trig="Kahve sonrası">Kahve sonrası</button>
+        <button class="chip" type="button" data-trig="Yemek sonrası">Yemek sonrası</button>
+        <button class="chip" type="button" data-trig="Stres">Stres</button>
+        <button class="chip" type="button" data-trig="Sıkıntı">Sıkıntı</button>
+        <button class="chip" type="button" data-trig="Alışkanlık">Alışkanlık</button>
+        <button class="chip" type="button" data-trig="Diğer">Diğer</button>
+      </div>
+      <div class="field">
+        <label class="field-lbl">Kısa not (isteğe bağlı)</label>
+        <input id="cravingNote" type="text" placeholder="Örn: Bir bardak su içip yürüyüş yaptım" />
+      </div>
+      <div class="btn-row">
+        <button id="btnSaveCraving" class="btn btn-primary" type="button">Kaydet</button>
+        <button id="btnSaveCravingWA" class="btn btn-wa" type="button">Kaydet &amp; Haber Ver</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: GÜN DÜZENLE -->
+  <div id="dayModal" class="modal-backdrop">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 id="dayModalTitle">1 Ocak 2027</h3>
+        <button class="icon-btn" type="button" data-close="dayModal">✕</button>
+      </div>
+      <div class="field">
+        <label class="field-lbl" style="color:var(--ece);">Ece</label>
+        <div class="chip-group" id="dayEceChoices">
+          <button class="chip" type="button" data-val="clean">✅ Temiz</button>
+          <button class="chip" type="button" data-val="slip">⚠️ Kayma</button>
+          <button class="chip" type="button" data-val="">Boş</button>
+        </div>
+      </div>
+      <div class="field">
+        <label class="field-lbl" style="color:var(--faruk);">Faruk</label>
+        <div class="chip-group" id="dayFarukChoices">
+          <button class="chip" type="button" data-val="clean">✅ Temiz</button>
+          <button class="chip" type="button" data-val="slip">⚠️ Kayma</button>
+          <button class="chip" type="button" data-val="">Boş</button>
+        </div>
+      </div>
+      <div class="field">
+        <label class="field-lbl">Günün notu</label>
+        <input id="dayNoteInput" type="text" placeholder="Bugün nasıl geçti?" />
+      </div>
+      <button id="btnSaveDay" class="btn btn-primary btn-full" type="button">Günü Kaydet</button>
+    </div>
+  </div>
+
+  <!-- MODAL: NEFES -->
+  <div id="breathModal" class="modal-backdrop">
+    <div class="modal">
+      <div class="modal-head">
+        <h3>🫁 4-4-4-4 Kriz Nefesi</h3>
+        <button class="icon-btn" type="button" data-close="breathModal">✕</button>
+      </div>
+      <div class="breath-wrap">
+        <div id="breathCircle" class="breath-circle">
+          <div id="breathPhase" class="breath-phase">Hazır</div>
+          <div id="breathSec" class="breath-sec">4</div>
+        </div>
+        <div class="helper" style="text-align:center; margin-bottom:12px;">
+          Sigara isteği genelde 3-5 dakikada sönüyor. 4 sn al, 4 sn tut, 4 sn ver, 4 sn bekle.
+        </div>
+        <button id="btnBreathToggle" class="btn btn-primary" type="button">Başlat</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // İstersen GitHub'a yüklemeden önce Firebase bilgilerini buraya gömebilirsin (opsiyonel).
+    // Boş bırakırsan Yerel Mod'da açılır; Ayarlar sekmesinden yapıştırıp da bağlanabilirsin.
+    window.DEFAULT_FIREBASE_CONFIG = {
+      apiKey: "",
+      authDomain: "",
+      projectId: "",
+      storageBucket: "",
+      messagingSenderId: "",
+      appId: ""
+    };
+
+    const LS_STATE = "sigarasiz2027_state_v1";
+    const LS_WHO = "sigarasiz2027_who";
+    const LS_ROOM = "sigarasiz2027_room";
+    const LS_FBCFG = "sigarasiz2027_fbcfg";
+    const LS_LAST_EVT = "sigarasiz2027_last_evt";
+
+    const MONTHS_TR = ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"];
+    const MONTHS_SHORT_TR = ["Oca", "Şub", "Mar", "Nis", "May", "Haz", "Tem", "Ağu", "Eyl", "Eki", "Kas", "Ara"];
+    const MONTHS_LETTER = ["O", "Ş", "M", "N", "M", "H", "T", "A", "E", "E", "K", "A"];
+    const START_DATE = "2027-01-01";
+    const RITUAL_HOUR = 23;
+    const RITUAL_MIN = 0;
+
+    const DEFAULT_REWARDS = [
+      { title: "Kahve ve tatlı keyfi", cost: 450, done: false },
+      { title: "Sinema ve patlamış mısır", cost: 700, done: false },
+      { title: "Güzel bir akşam yemeği", cost: 1500, done: false },
+      { title: "Küçük alışveriş günü", cost: 2000, done: false },
+      { title: "Hafta sonu kaçamağı fonu", cost: 3000, done: false },
+      { title: "6. ay özel kutlama", cost: 3500, done: false },
+      { title: "Konser / etkinlik planı", cost: 2500, done: false },
+      { title: "Yaz tatili destek fonu", cost: 4000, done: false },
+      { title: "Kendinize özel hediye", cost: 2500, done: false },
+      { title: "Dışarıda kahvaltı & gezi", cost: 1800, done: false },
+      { title: "Kış alışverişi ödülü", cost: 3000, done: false },
+      { title: "1. yıl büyük kutlama / tatil", cost: 6000, done: false }
+    ];
+
+    function defaultState() {
+      const rewards = {};
+      DEFAULT_REWARDS.forEach((r, i) => { rewards[String(i)] = { ...r }; });
+      return {
+        updatedAt: Date.now(),
+        lastEvent: null,
+        profiles: {
+          ece: { name: "Ece", brand: "", packPrice: 85, packSize: 20, dailyCount: 15 },
+          faruk: { name: "Faruk", brand: "", packPrice: 85, packSize: 20, dailyCount: 20 }
+        },
+        days: {},
+        cravings: {},
+        rewards
+      };
+    }
+
+    function esc(s) {
+      return String(s ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function getLocalDateStr(d = new Date()) {
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, "0");
+      const day = String(d.getDate()).padStart(2, "0");
+      return `${y}-${m}-${day}`;
+    }
+
+    function addDays(dateStr, delta) {
+      const [y, m, d] = dateStr.split("-").map(Number);
+      const dt = new Date(y, m - 1, d + delta);
+      return getLocalDateStr(dt);
+    }
+
+    function formatTRDate(dateStr) {
+      const [y, m, d] = dateStr.split("-").map(Number);
+      return `${d} ${MONTHS_TR[m - 1]} ${y}`;
+    }
+
+    function formatShortDate(dateStr) {
+      const [, m, d] = dateStr.split("-").map(Number);
+      return `${d} ${MONTHS_SHORT_TR[m - 1]}`;
+    }
+
+    function formatTL(val) {
+      return Math.round(val).toLocaleString("tr-TR") + " TL";
+    }
+
+    function dailyCost(p) {
+      const price = Math.max(0, Number(p?.packPrice) || 0);
+      const size = Math.max(1, Number(p?.packSize) || 20);
+      const daily = Math.max(0, Number(p?.dailyCount) || 0);
+      return (price / size) * daily;
+    }
+
+    function makeEvent(type, text) {
+      return {
+        id: `${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
+        by: currentWho,
+        type,
+        text,
+        ts: Date.now()
+      };
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(LS_STATE);
+        if (!raw) return defaultState();
+        const parsed = JSON.parse(raw);
+        const def = defaultState();
+        return {
+          ...def,
+          ...parsed,
+          profiles: {
+            ece: { ...def.profiles.ece, ...(parsed.profiles?.ece || {}) },
+            faruk: { ...def.profiles.faruk, ...(parsed.profiles?.faruk || {}) }
+          },
+          days: parsed.days || {},
+          cravings: parsed.cravings || {},
+          rewards: { ...def.rewards, ...(parsed.rewards || {}) }
+        };
+      } catch {
+        return defaultState();
+      }
+    }
+
+    let state = loadState();
+    let currentWho = "ece";
+    try {
+      currentWho = localStorage.getItem(LS_WHO) === "faruk" ? "faruk" : "ece";
+    } catch {}
+    let calYear = 2027;
+    let calMonth = 0;
+    let selectedTrigger = "Kahve sonrası";
+    let editingDate = null;
+    let editEceVal = "";
+    let editFarukVal = "";
+    let fbInitialLoaded = false;
+
+    let toastTimer = null;
+    function showToast(msg, color = "#10b981") {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.style.background = color;
+      el.style.color = color === "#f87171" ? "#450a0a" : "#052e16";
+      el.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove("show"), 2600);
+    }
+
+    function saveLocal() {
+      try { localStorage.setItem(LS_STATE, JSON.stringify(state)); } catch {}
+    }
+
+    function openWhatsApp(text) {
+      const url = `https://wa.me/?text=${encodeURIComponent(text)}`;
+      window.open(url, "_blank", "noopener,noreferrer");
+    }
+
+    window.FBBridge = {
+      status: "local",
+      mergePatch: async () => {},
+      replaceAll: async () => {},
+      connect: async () => {},
+      disconnect: async () => {}
+    };
+
+    window.onFBStatus = function(status, label) {
+      window.FBBridge.status = status;
+      const pill = document.getElementById("syncPill");
+      const text = document.getElementById("syncText");
+      const tag = document.getElementById("fbStateTag");
+      pill.classList.remove("live", "err");
+      tag.classList.remove("badge-green", "badge-amber", "badge-red");
+      if (status === "live") {
+        pill.classList.add("live");
+        text.textContent = "Canlı";
+        tag.textContent = "Canlı Eşleşme";
+        tag.classList.add("badge-green");
+      } else if (status === "connecting") {
+        text.textContent = "Bağlanıyor";
+        tag.textContent = "Bağlanıyor...";
+        tag.classList.add("badge-amber");
+      } else if (status === "error") {
+        pill.classList.add("err");
+        text.textContent = "Hata";
+        tag.textContent = label || "Bağlantı Hatası";
+        tag.classList.add("badge-red");
+      } else {
+        text.textContent = "Yerel Mod";
+        tag.textContent = "Yerel Mod";
+        tag.classList.add("badge-amber");
+      }
+    };
+
+    window.onFBSnapshot = function(remoteData) {
+      if (!remoteData) return;
+      const def = defaultState();
+      let prevLast = null;
+      try { prevLast = localStorage.getItem(LS_LAST_EVT); } catch {}
+      state = {
+        ...def,
+        ...remoteData,
+        profiles: {
+          ece: { ...def.profiles.ece, ...(remoteData.profiles?.ece || {}) },
+          faruk: { ...def.profiles.faruk, ...(remoteData.profiles?.faruk || {}) }
+        },
+        days: remoteData.days || {},
+        cravings: remoteData.cravings || {},
+        rewards: { ...def.rewards, ...(remoteData.rewards || {}) }
+      };
+      saveLocal();
+
+      const evt = state.lastEvent;
+      if (evt && evt.id) {
+        if (fbInitialLoaded && evt.id !== prevLast && evt.by !== currentWho) {
+          showToast(evt.text);
+        }
+        try { localStorage.setItem(LS_LAST_EVT, evt.id); } catch {}
+      }
+      fbInitialLoaded = true;
+      document.getElementById("lastSyncLbl").textContent = "Az önce eşitlendi";
+      renderAll();
+    };
+
+    function parseFirebaseConfig(raw) {
+      const text = (raw || "").trim();
+      if (!text) return null;
+      try {
+        const direct = JSON.parse(text);
+        if (direct && direct.apiKey && direct.projectId) return direct;
+      } catch {}
+      const getVal = (key) => {
+        const m = text.match(new RegExp(`["']?${key}["']?\s*:\s*["']([^"']+)["']`));
+        return m ? m[1].trim() : "";
+      };
+      const cfg = {
+        apiKey: getVal("apiKey"),
+        authDomain: getVal("authDomain"),
+        projectId: getVal("projectId"),
+        storageBucket: getVal("storageBucket"),
+        messagingSenderId: getVal("messagingSenderId"),
+        appId: getVal("appId")
+      };
+      if (cfg.apiKey && cfg.projectId) return cfg;
+      return null;
+    }
+
+    function getActiveFBConfig() {
+      try {
+        const saved = localStorage.getItem(LS_FBCFG);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (parsed && parsed.apiKey && parsed.projectId) return parsed;
+        }
+      } catch {}
+      if (window.DEFAULT_FIREBASE_CONFIG.apiKey && window.DEFAULT_FIREBASE_CONFIG.projectId) {
+        return window.DEFAULT_FIREBASE_CONFIG;
+      }
+      return null;
+    }
+
+    function getStats(who) {
+      const profile = state.profiles[who];
+      const dCost = dailyCost(profile);
+      let cleanDays = 0;
+      Object.values(state.days).forEach(entry => {
+        if (entry && entry[who] === "clean") cleanDays++;
+      });
+
+      const today = getLocalDateStr();
+      let cursor = (state.days[today]?.[who] === "clean") ? today : addDays(today, -1);
+      let streak = 0;
+      while (state.days[cursor]?.[who] === "clean") {
+        streak++;
+        cursor = addDays(cursor, -1);
+      }
+
+      const cravings = Object.values(state.cravings).filter(c => c && c.by === who).length;
+      return {
+        cleanDays,
+        streak,
+        saved: cleanDays * dCost,
+        avoided: cleanDays * (Number(profile.dailyCount) || 0),
+        cravings,
+        dailyCost: dCost
+      };
+    }
+
+    function getJointCleanDays() {
+      let c = 0;
+      Object.values(state.days).forEach(entry => {
+        if (entry && entry.ece === "clean" && entry.faruk === "clean") c++;
+      });
+      return c;
+    }
+
+    function getMonthStats(year, monthIndex) {
+      const prefix = `${year}-${String(monthIndex + 1).padStart(2, "0")}-`;
+      let ece = 0, faruk = 0;
+      Object.entries(state.days).forEach(([k, v]) => {
+        if (!k.startsWith(prefix) || !v) return;
+        if (v.ece === "clean") ece++;
+        if (v.faruk === "clean") faruk++;
+      });
+      const savings = ece * dailyCost(state.profiles.ece) + faruk * dailyCost(state.profiles.faruk);
+      return { ece, faruk, savings };
+    }
+
+    function renderHeader() {
+      document.querySelectorAll(".who-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.who === currentWho);
+      });
+    }
+
+    function renderToday() {
+      const today = getLocalDateStr();
+      const eceStats = getStats("ece");
+      const farukStats = getStats("faruk");
+      const joint = getJointCleanDays();
+      const todayEntry = state.days[today] || {};
+      const myStatus = todayEntry[currentWho] || "";
+
+      document.getElementById("todayDateLbl").textContent = formatTRDate(today);
+      document.getElementById("jointBadge").textContent = `${joint} Ortak Gün`;
+
+      const checkBtn = document.getElementById("btnCheckToday");
+      if (myStatus === "clean") {
+        checkBtn.textContent = `✅ ${currentWho === "ece" ? "Ece" : "Faruk"}: Bugün Temiz`;
+        checkBtn.classList.add("checked");
+      } else {
+        checkBtn.textContent = "✅ Sigarasız İşaretle";
+        checkBtn.classList.remove("checked");
+      }
+
+      const setStatus = (elId, val) => {
+        const el = document.getElementById(elId);
+        el.classList.remove("clean", "slip");
+        if (val === "clean") { el.textContent = "Temiz ✓"; el.classList.add("clean"); }
+        else if (val === "slip") { el.textContent = "Kayma"; el.classList.add("slip"); }
+        else { el.textContent = "Bekliyor"; }
+      };
+      setStatus("eceTodayStatus", todayEntry.ece);
+      setStatus("farukTodayStatus", todayEntry.faruk);
+
+      document.getElementById("eceStreak").textContent = `${eceStats.streak} gün`;
+      document.getElementById("eceMiniMeta").textContent = `${formatTL(eceStats.saved)} • ${eceStats.cravings} direniş`;
+      document.getElementById("farukStreak").textContent = `${farukStats.streak} gün`;
+      document.getElementById("farukMiniMeta").textContent = `${formatTL(farukStats.saved)} • ${farukStats.cravings} direniş`;
+
+      document.getElementById("kpiTotalMoney").textContent = formatTL(eceStats.saved + farukStats.saved);
+      document.getElementById("kpiAvoided").textContent = Math.round(eceStats.avoided + farukStats.avoided).toLocaleString("tr-TR");
+      document.getElementById("kpiCravings").textContent = String(eceStats.cravings + farukStats.cravings);
+
+      const items = [];
+      Object.values(state.cravings).forEach(c => {
+        if (!c) return;
+        const dt = new Date(c.ts || 0);
+        const timeStr = isNaN(dt.getTime()) ? "" : dt.toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit" });
+        items.push({
+          ts: c.ts || 0,
+          by: c.by,
+          label: timeStr,
+          text: `${c.by === "ece" ? "Ece" : "Faruk"} isteği atlattı: ${c.trigger}${c.note ? " (" + c.note + ")" : ""}`
+        });
+      });
+      Object.entries(state.days).forEach(([d, v]) => {
+        if (!v) return;
+        const baseTs = new Date(d + "T23:00:00").getTime();
+        const shortD = formatShortDate(d);
+        if (v.ece === "clean") items.push({ ts: baseTs, by: "ece", label: shortD, text: `Ece ${shortD} gününü temiz kapattı` });
+        if (v.faruk === "clean") items.push({ ts: baseTs, by: "faruk", label: shortD, text: `Faruk ${shortD} gününü temiz kapattı` });
+        if (v.ece === "slip") items.push({ ts: baseTs, by: "ece", label: shortD, text: `Ece ${shortD} günü kayma girdi` });
+        if (v.faruk === "slip") items.push({ ts: baseTs, by: "faruk", label: shortD, text: `Faruk ${shortD} günü kayma girdi` });
+      });
+      items.sort((a, b) => b.ts - a.ts);
+
+      const feed = document.getElementById("feedList");
+      if (items.length === 0) {
+        feed.innerHTML = `<div class="empty-msg">Henüz kayıt yok. İlk tikini veya ilk direnişini ekleyerek başlayın!</div>`;
+      } else {
+        feed.innerHTML = items.slice(0, 7).map(it => {
+          const dotColor = it.by === "ece" ? "var(--ece)" : "var(--faruk)";
+          return `<div class="feed-item">
+            <div class="feed-left">
+              <span style="width:8px;height:8px;border-radius:50%;background:${dotColor};flex-shrink:0;"></span>
+              <span class="feed-text">${esc(it.text)}</span>
+            </div>
+            <span class="feed-time">${esc(it.label)}</span>
+          </div>`;
+        }).join("");
+      }
+    }
+
+    function updateCountdown() {
+      const now = new Date();
+      const todayStr = getLocalDateStr(now);
+      const startObj = new Date(START_DATE + "T00:00:00");
+      const card = document.getElementById("ritualCard");
+      const lbl = document.getElementById("ritualLabel");
+      const badge = document.getElementById("ritualBadge");
+      const timeEl = document.getElementById("countdownText");
+      const subEl = document.getElementById("countdownSub");
+
+      const myChecked = state.days[todayStr]?.[currentWho] === "clean";
+      card.classList.remove("pulse");
+
+      if (now < startObj) {
+        const diff = startObj - now;
+        const d = Math.floor(diff / 86400000);
+        const h = Math.floor((diff % 86400000) / 3600000);
+        const m = Math.floor((diff % 3600000) / 60000);
+        lbl.textContent = "🚀 2027 Başlangıcına";
+        badge.textContent = "Geri Sayım";
+        badge.className = "badge badge-amber";
+        timeEl.textContent = `${d}g ${String(h).padStart(2, "0")}s ${String(m).padStart(2, "0")}dk`;
+        subEl.textContent = "İstersen şimdiden deneme işareti veya nefes egzersizi kullanabilirsin";
+        return;
+      }
+
+      const target = new Date(now.getFullYear(), now.getMonth(), now.getDate(), RITUAL_HOUR, RITUAL_MIN, 0);
+      if (now >= target && !myChecked) {
+        lbl.textContent = "🌙 Gece 23:00 Ritüeli";
+        badge.textContent = "Zamanı Geldi";
+        badge.className = "badge badge-green";
+        timeEl.textContent = "Tik Bekliyor!";
+        subEl.textContent = "Bugünü sigarasız tamamladıysan işaretle ve partnerine haber ver";
+        card.classList.add("pulse");
+      } else {
+        if (now >= target) target.setDate(target.getDate() + 1);
+        const diff = Math.max(0, target - now);
+        const h = Math.floor(diff / 3600000);
+        const m = Math.floor((diff % 3600000) / 60000);
+        const s = Math.floor((diff % 60000) / 1000);
+        lbl.textContent = "🌙 Gece 23:00 Ritüeli";
+        if (myChecked) {
+          badge.textContent = "Tamam ✓";
+          badge.className = "badge badge-green";
+        } else {
+          badge.textContent = "Aktif";
+          badge.className = "badge badge-amber";
+          if (diff < 1800000) card.classList.add("pulse");
+        }
+        timeEl.textContent = `${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+        subEl.textContent = myChecked ? "Yarınki 23:00 kontrolüne kalan süre" : "Bugünün 23:00 kontrolüne kalan süre";
+      }
+    }
+
+    function renderCalendar() {
+      document.getElementById("calTitle").textContent = `${MONTHS_TR[calMonth]} ${calYear}`;
+      const grid = document.getElementById("calGrid");
+      const first = new Date(calYear, calMonth, 1);
+      const daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
+      const startPad = (first.getDay() + 6) % 7;
+      const todayStr = getLocalDateStr();
+
+      let html = "";
+      for (let i = 0; i < startPad; i++) html += `<div class="cal-day empty"></div>`;
+      for (let d = 1; d <= daysInMonth; d++) {
+        const ds = `${calYear}-${String(calMonth + 1).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
+        const entry = state.days[ds] || {};
+        const joint = entry.ece === "clean" && entry.faruk === "clean";
+        const isToday = ds === todayStr;
+        const eCls = entry.ece === "clean" ? "ece-clean" : (entry.ece === "slip" ? "slip" : "");
+        const fCls = entry.faruk === "clean" ? "faruk-clean" : (entry.faruk === "slip" ? "slip" : "");
+        html += `<button class="cal-day ${joint ? "joint" : ""} ${isToday ? "today" : ""}" type="button" data-date="${ds}">
+          <span>${d}</span>
+          <span class="cal-dots">
+            <i class="cal-dot ${eCls}"></i>
+            <i class="cal-dot ${fCls}"></i>
+          </span>
+        </button>`;
+      }
+      grid.innerHTML = html;
+      grid.querySelectorAll("[data-date]").forEach(btn => {
+        btn.addEventListener("click", () => openDayModal(btn.dataset.date));
+      });
+    }
+
+    function renderRewards() {
+      const list = document.getElementById("rewardList");
+      let doneCount = 0;
+      let html = "";
+      for (let i = 0; i < 12; i++) {
+        const r = state.rewards[String(i)] || { title: "", cost: 1000, done: false };
+        if (r.done) doneCount++;
+        const ms = getMonthStats(2027, i);
+        const pct = r.cost > 0 ? Math.min(100, Math.round((ms.savings / r.cost) * 100)) : 0;
+        html += `<div class="reward-item ${r.done ? "done" : ""}">
+          <div class="reward-top">
+            <span class="reward-month">${MONTHS_TR[i]} 2027</span>
+            <label style="display:flex;align-items:center;gap:6px;font-size:0.78rem;cursor:pointer;">
+              <input type="checkbox" style="width:auto;margin:0;" data-reward-done="${i}" ${r.done ? "checked" : ""} />
+              <span>${r.done ? "Kutlandı 🎉" : "Alındı"}</span>
+            </label>
+          </div>
+          <div class="reward-inputs">
+            <input type="text" value="${esc(r.title)}" data-reward-title="${i}" placeholder="Ödül adı" />
+            <input type="number" min="0" value="${Number(r.cost) || 0}" data-reward-cost="${i}" placeholder="TL" />
+          </div>
+          <div class="progress-bar"><div class="progress-fill" style="width:${pct}%;"></div></div>
+          <div class="reward-meta">
+            <span>Biriken: ${formatTL(ms.savings)}</span>
+            <span>Hedef: ${formatTL(r.cost)} (%${pct})</span>
+          </div>
+        </div>`;
+      }
+      document.getElementById("rewardDoneCount").textContent = `${doneCount}/12`;
+      list.innerHTML = html;
+
+      list.querySelectorAll("[data-reward-title]").forEach(inp => {
+        inp.addEventListener("change", () => updateReward(inp.dataset.rewardTitle, { title: inp.value.trim() }));
+      });
+      list.querySelectorAll("[data-reward-cost]").forEach(inp => {
+        inp.addEventListener("change", () => updateReward(inp.dataset.rewardCost, { cost: Math.max(0, Number(inp.value) || 0) }));
+      });
+      list.querySelectorAll("[data-reward-done]").forEach(chk => {
+        chk.addEventListener("change", () => updateReward(chk.dataset.rewardDone, { done: chk.checked }));
+      });
+    }
+
+    function renderAnalysis() {
+      const svg = document.getElementById("monthChart");
+      const maxDays = 31;
+      let s = "";
+      for (let g = 0; g <= 3; g++) {
+        const y = 140 - g * 38;
+        s += `<line x1="16" y1="${y}" x2="352" y2="${y}" stroke="rgba(148,163,184,0.12)" stroke-width="1"/>`;
+      }
+      for (let i = 0; i < 12; i++) {
+        const ms = getMonthStats(2027, i);
+        const x = 18 + i * 28;
+        const eh = Math.round((ms.ece / maxDays) * 114);
+        const fh = Math.round((ms.faruk / maxDays) * 114);
+        s += `<rect x="${x}" y="${140 - eh}" width="9" height="${Math.max(eh, 2)}" rx="3" fill="#f472b6" opacity="${eh ? 1 : 0.25}"/>`;
+        s += `<rect x="${x + 11}" y="${140 - fh}" width="9" height="${Math.max(fh, 2)}" rx="3" fill="#60a5fa" opacity="${fh ? 1 : 0.25}"/>`;
+        s += `<text x="${x + 10}" y="158" text-anchor="middle" fill="#94a3b8" font-size="10" font-weight="700">${MONTHS_LETTER[i]}</text>`;
+      }
+      svg.innerHTML = s;
+
+      const eDaily = dailyCost(state.profiles.ece);
+      const fDaily = dailyCost(state.profiles.faruk);
+      document.getElementById("projEce").textContent = formatTL(eDaily * 365);
+      document.getElementById("projFaruk").textContent = formatTL(fDaily * 365);
+      document.getElementById("projTotal").textContent = formatTL((eDaily + fDaily) * 365);
+      document.getElementById("dailyCostLine").textContent = `Günlük ortalama: Ece ${formatTL(eDaily)} • Faruk ${formatTL(fDaily)} • Ortak ${formatTL(eDaily + fDaily)}`;
+
+      const counts = {};
+      const allCravings = Object.values(state.cravings).filter(Boolean);
+      allCravings.forEach(c => {
+        const t = c.trigger || "Diğer";
+        counts[t] = (counts[t] || 0) + 1;
+      });
+      const box = document.getElementById("triggerBars");
+      const entries = Object.entries(counts).sort((a, b) => b[1] - a[1]);
+      if (entries.length === 0) {
+        box.innerHTML = `<div class="empty-msg">Henüz direniş kaydı girilmedi.</div>`;
+      } else {
+        const total = allCravings.length;
+        box.innerHTML = entries.map(([name, cnt]) => {
+          const pct = Math.round((cnt / total) * 100);
+          return `<div class="trigger-row">
+            <div class="trigger-top"><span>${esc(name)}</span><strong>${cnt} (%${pct})</strong></div>
+            <div class="progress-bar"><div class="progress-fill" style="width:${pct}%;"></div></div>
+          </div>`;
+        }).join("");
+      }
+    }
+
+    function renderSettingsFields() {
+      const e = state.profiles.ece;
+      const f = state.profiles.faruk;
+      document.getElementById("eceBrand").value = e.brand || "";
+      document.getElementById("ecePrice").value = e.packPrice ?? 85;
+      document.getElementById("ecePackSize").value = e.packSize ?? 20;
+      document.getElementById("eceDaily").value = e.dailyCount ?? 15;
+      document.getElementById("farukBrand").value = f.brand || "";
+      document.getElementById("farukPrice").value = f.packPrice ?? 85;
+      document.getElementById("farukPackSize").value = f.packSize ?? 20;
+      document.getElementById("farukDaily").value = f.dailyCount ?? 20;
+      let room = "ecefaruk2027";
+      try { room = localStorage.getItem(LS_ROOM) || "ecefaruk2027"; } catch {}
+      document.getElementById("roomCodeInput").value = room;
+      const cfg = getActiveFBConfig();
+      if (cfg) {
+        document.getElementById("fbConfigPaste").value = JSON.stringify(cfg, null, 2);
+      }
+    }
+
+    function renderAll() {
+      renderHeader();
+      renderToday();
+      renderCalendar();
+      renderRewards();
+      renderAnalysis();
+      updateCountdown();
+    }
+
+    function toggleTodayClean() {
+      const today = getLocalDateStr();
+      const cur = state.days[today]?.[currentWho] === "clean" ? "" : "clean";
+      if (!state.days[today]) state.days[today] = {};
+      state.days[today][currentWho] = cur;
+      const name = currentWho === "ece" ? "Ece" : "Faruk";
+      const evt = makeEvent("checkin", cur === "clean" ? `${name} bugünü sigarasız işaretledi! ✅` : `${name} bugünün tikini geri aldı`);
+      state.lastEvent = evt;
+      state.updatedAt = Date.now();
+      saveLocal();
+      try { localStorage.setItem(LS_LAST_EVT, evt.id); } catch {}
+      renderAll();
+      showToast(cur === "clean" ? "Harika! Bugün temiz işaretlendi 🎉" : "İşaret geri alındı");
+      window.FBBridge.mergePatch({
+        days: { [today]: { [currentWho]: cur } },
+        lastEvent: evt,
+        updatedAt: state.updatedAt
+      });
+    }
+
+    function saveCraving(shareToWA) {
+      const note = document.getElementById("cravingNote").value.trim();
+      const id = `c_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
+      const entry = {
+        id,
+        by: currentWho,
+        date: getLocalDateStr(),
+        ts: Date.now(),
+        trigger: selectedTrigger,
+        note
+      };
+      state.cravings[id] = entry;
+      const name = currentWho === "ece" ? "Ece" : "Faruk";
+      const evt = makeEvent("craving", `${name} bir isteği atlattı (${selectedTrigger}) 💪`);
+      state.lastEvent = evt;
+      state.updatedAt = Date.now();
+      saveLocal();
+      try { localStorage.setItem(LS_LAST_EVT, evt.id); } catch {}
+      document.getElementById("cravingNote").value = "";
+      closeModal("cravingModal");
+      renderAll();
+      showToast("Helal olsun! İstek kaydedildi 💪");
+      window.FBBridge.mergePatch({
+        cravings: { [id]: entry },
+        lastEvent: evt,
+        updatedAt: state.updatedAt
+      });
+      if (shareToWA) {
+        const msg = `Az önce sigara isteğini atlattım 💪 (${selectedTrigger}${note ? " - " + note : ""})!`;
+        openWhatsApp(msg);
+      }
+    }
+
+    function openDayModal(dateStr) {
+      editingDate = dateStr;
+      const entry = state.days[dateStr] || {};
+      editEceVal = entry.ece || "";
+      editFarukVal = entry.faruk || "";
+      document.getElementById("dayModalTitle").textContent = formatTRDate(dateStr);
+      document.getElementById("dayNoteInput").value = entry.note || "";
+      syncDayChips();
+      document.getElementById("dayModal").classList.add("open");
+    }
+
+    function syncDayChips() {
+      document.querySelectorAll("#dayEceChoices .chip").forEach(c => c.classList.toggle("active", c.dataset.val === editEceVal));
+      document.querySelectorAll("#dayFarukChoices .chip").forEach(c => c.classList.toggle("active", c.dataset.val === editFarukVal));
+    }
+
+    function saveDayModal() {
+      if (!editingDate) return;
+      const note = document.getElementById("dayNoteInput").value.trim();
+      state.days[editingDate] = { ece: editEceVal, faruk: editFarukVal, note };
+      const name = currentWho === "ece" ? "Ece" : "Faruk";
+      const evt = makeEvent("checkin", `${name} ${formatTRDate(editingDate)} kaydını güncelledi`);
+      state.lastEvent = evt;
+      state.updatedAt = Date.now();
+      saveLocal();
+      try { localStorage.setItem(LS_LAST_EVT, evt.id); } catch {}
+      closeModal("dayModal");
+      renderAll();
+      showToast("Gün güncellendi");
+      window.FBBridge.mergePatch({
+        days: { [editingDate]: state.days[editingDate] },
+        lastEvent: evt,
+        updatedAt: state.updatedAt
+      });
+    }
+
+    function updateReward(idxStr, patch) {
+      state.rewards[idxStr] = { ...(state.rewards[idxStr] || {}), ...patch };
+      const name = currentWho === "ece" ? "Ece" : "Faruk";
+      const evt = makeEvent("reward", `${name} ${MONTHS_TR[Number(idxStr)]} ödülünü güncelledi 🎁`);
+      state.lastEvent = evt;
+      state.updatedAt = Date.now();
+      saveLocal();
+      try { localStorage.setItem(LS_LAST_EVT, evt.id); } catch {}
+      renderRewards();
+      window.FBBridge.mergePatch({
+        rewards: { [idxStr]: state.rewards[idxStr] },
+        lastEvent: evt,
+        updatedAt: state.updatedAt
+      });
+    }
+
+    function saveProfiles() {
+      state.profiles.ece = {
+        name: "Ece",
+        brand: document.getElementById("eceBrand").value.trim(),
+        packPrice: Math.max(0, Number(document.getElementById("ecePrice").value) || 0),
+        packSize: Math.max(1, Number(document.getElementById("ecePackSize").value) || 20),
+        dailyCount: Math.max(0, Number(document.getElementById("eceDaily").value) || 0)
+      };
+      state.profiles.faruk = {
+        name: "Faruk",
+        brand: document.getElementById("farukBrand").value.trim(),
+        packPrice: Math.max(0, Number(document.getElementById("farukPrice").value) || 0),
+        packSize: Math.max(1, Number(document.getElementById("farukPackSize").value) || 20),
+        dailyCount: Math.max(0, Number(document.getElementById("farukDaily").value) || 0)
+      };
+      state.updatedAt = Date.now();
+      saveLocal();
+      renderAll();
+      showToast("Sigara bilgileri kaydedildi");
+      window.FBBridge.mergePatch({ profiles: state.profiles, updatedAt: state.updatedAt });
+    }
+
+    function switchTab(tabName) {
+      document.querySelectorAll(".tab-pane").forEach(p => p.classList.remove("active"));
+      document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+      document.getElementById(`tab-${tabName}`).classList.add("active");
+      document.querySelector(`.nav-btn[data-tab="${tabName}"]`).classList.add("active");
+      if (tabName === "settings") renderSettingsFields();
+      if (tabName === "analysis") renderAnalysis();
+      if (tabName === "calendar") renderCalendar();
+      if (tabName === "rewards") renderRewards();
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove("open");
+      if (id === "breathModal") stopBreath();
+    }
+
+    let breathTimer = null;
+    let breathRunning = false;
+    const breathPhases = [
+      { label: "Nefes Al", cls: "expand" },
+      { label: "Tut", cls: "expand" },
+      { label: "Nefes Ver", cls: "shrink" },
+      { label: "Bekle", cls: "shrink" }
+    ];
+    let phaseIdx = 0;
+    let phaseSec = 4;
+
+    function stopBreath() {
+      clearInterval(breathTimer);
+      breathTimer = null;
+      breathRunning = false;
+      const circle = document.getElementById("breathCircle");
+      circle.classList.remove("expand", "shrink");
+      document.getElementById("breathPhase").textContent = "Hazır";
+      document.getElementById("breathSec").textContent = "4";
+      document.getElementById("btnBreathToggle").textContent = "Başlat";
+    }
+
+    function toggleBreath() {
+      if (breathRunning) { stopBreath(); return; }
+      breathRunning = true;
+      phaseIdx = 0;
+      phaseSec = 4;
+      document.getElementById("btnBreathToggle").textContent = "Durdur";
+      const apply = () => {
+        const p = breathPhases[phaseIdx];
+        const circle = document.getElementById("breathCircle");
+        circle.classList.remove("expand", "shrink");
+        void circle.offsetWidth;
+        circle.classList.add(p.cls);
+        document.getElementById("breathPhase").textContent = p.label;
+        document.getElementById("breathSec").textContent = String(phaseSec);
+      };
+      apply();
+      breathTimer = setInterval(() => {
+        phaseSec--;
+        if (phaseSec <= 0) {
+          phaseIdx = (phaseIdx + 1) % breathPhases.length;
+          phaseSec = 4;
+          apply();
+        } else {
+          document.getElementById("breathSec").textContent = String(phaseSec);
+        }
+      }, 1000);
+    }
+
+    document.querySelectorAll(".nav-btn").forEach(b => b.addEventListener("click", () => switchTab(b.dataset.tab)));
+    document.getElementById("syncPill").addEventListener("click", () => switchTab("settings"));
+    document.querySelectorAll(".who-btn").forEach(b => {
+      b.addEventListener("click", () => {
+        currentWho = b.dataset.who;
+        try { localStorage.setItem(LS_WHO, currentWho); } catch {}
+        renderAll();
+      });
+    });
+
+    document.getElementById("btnCheckToday").addEventListener("click", toggleTodayClean);
+    document.getElementById("btnCravingOpen").addEventListener("click", () => document.getElementById("cravingModal").classList.add("open"));
+    document.getElementById("btnBreathOpen").addEventListener("click", () => document.getElementById("breathModal").classList.add("open"));
+    document.getElementById("btnBreathToggle").addEventListener("click", toggleBreath);
+
+    document.getElementById("btnShareWA").addEventListener("click", () => {
+      const today = getLocalDateStr();
+      const myClean = state.days[today]?.[currentWho] === "clean";
+      const stats = getStats(currentWho);
+      const totalSaved = getStats("ece").saved + getStats("faruk").saved;
+      const msg = myClean
+        ? `Sigarasız ${stats.streak}. günüm tamam ✅! Ortak birikimimiz ${formatTL(totalSaved)} oldu!`
+        : `Sigarasız 2027 takibimizde ortak birikimimiz ${formatTL(totalSaved)} oldu, bugün de devam 💪`;
+      openWhatsApp(msg);
+    });
+
+    document.querySelectorAll("[data-close]").forEach(btn => btn.addEventListener("click", () => closeModal(btn.dataset.close)));
+    document.querySelectorAll(".modal-backdrop").forEach(m => {
+      m.addEventListener("click", (e) => { if (e.target === m) closeModal(m.id); });
+    });
+
+    document.querySelectorAll("#triggerChips .chip").forEach(c => {
+      c.addEventListener("click", () => {
+        selectedTrigger = c.dataset.trig;
+        document.querySelectorAll("#triggerChips .chip").forEach(x => x.classList.remove("active"));
+        c.classList.add("active");
+      });
+    });
+    document.getElementById("btnSaveCraving").addEventListener("click", () => saveCraving(false));
+    document.getElementById("btnSaveCravingWA").addEventListener("click", () => saveCraving(true));
+
+    document.querySelectorAll("#dayEceChoices .chip").forEach(c => c.addEventListener("click", () => { editEceVal = c.dataset.val; syncDayChips(); }));
+    document.querySelectorAll("#dayFarukChoices .chip").forEach(c => c.addEventListener("click", () => { editFarukVal = c.dataset.val; syncDayChips(); }));
+    document.getElementById("btnSaveDay").addEventListener("click", saveDayModal);
+
+    document.getElementById("calPrev").addEventListener("click", () => {
+      calMonth--;
+      if (calMonth < 0) { calMonth = 11; calYear--; }
+      renderCalendar();
+    });
+    document.getElementById("calNext").addEventListener("click", () => {
+      calMonth++;
+      if (calMonth > 11) { calMonth = 0; calYear++; }
+      renderCalendar();
+    });
+
+    document.getElementById("btnSaveProfiles").addEventListener("click", saveProfiles);
+
+    document.getElementById("btnSaveFB").addEventListener("click", () => {
+      const room = document.getElementById("roomCodeInput").value.trim().replace(/[^a-zA-Z0-9_-]/g, "");
+      if (!room) { showToast("Geçerli bir oda kodu gir", "#f87171"); return; }
+      const cfg = parseFirebaseConfig(document.getElementById("fbConfigPaste").value);
+      if (!cfg) { showToast("Firebase config okunamadı", "#f87171"); return; }
+      try {
+        localStorage.setItem(LS_ROOM, room);
+        localStorage.setItem(LS_FBCFG, JSON.stringify(cfg));
+      } catch {}
+      window.FBBridge.connect(cfg, room);
+      showToast("Firebase bağlantısı başlatıldı");
+    });
+
+    document.getElementById("btnDisconnectFB").addEventListener("click", () => {
+      try { localStorage.removeItem(LS_FBCFG); } catch {}
+      window.FBBridge.disconnect();
+      showToast("Yerel moda geçildi");
+    });
+
+    document.getElementById("btnExport").addEventListener("click", () => {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `sigarasiz-2027-yedek-${getLocalDateStr()}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast("Yedek indirildi");
+    });
+
+    document.getElementById("btnImportTrigger").addEventListener("click", () => document.getElementById("importFile").click());
+    document.getElementById("importFile").addEventListener("change", (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(String(reader.result));
+          if (!parsed || typeof parsed !== "object" || !parsed.profiles) {
+            throw new Error("Geçersiz dosya");
+          }
+          state = { ...defaultState(), ...parsed, updatedAt: Date.now() };
+          saveLocal();
+          renderAll();
+          renderSettingsFields();
+          window.FBBridge.replaceAll(state);
+          showToast("Yedek yüklendi!");
+        } catch {
+          showToast("Yedek dosyası okunamadı", "#f87171");
+        }
+      };
+      reader.readAsText(file);
+      e.target.value = "";
+    });
+
+    document.getElementById("btnReset").addEventListener("click", () => {
+      if (!confirm("Bu cihazdaki yerel veriler silinecek (Firebase odasındaki veriler korunur). Emin misin?")) return;
+      try { localStorage.removeItem(LS_STATE); } catch {}
+      state = defaultState();
+      renderAll();
+      showToast("Yerel veriler sıfırlandı");
+    });
+
+    renderAll();
+    renderSettingsFields();
+    setInterval(updateCountdown, 1000);
+
+    // GitHub Pages / HTTPS üzerinde hafif Service Worker kaydı
+    if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      });
+    }
+  </script>
+
+  <script type="module">
+    let unsub = null;
+    let docRef = null;
+    let sdk = null;
+
+    async function loadSDK() {
+      if (sdk) return sdk;
+      const [appMod, fsMod] = await Promise.all([
+        import("https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js"),
+        import("https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js")
+      ]);
+      sdk = { ...appMod, ...fsMod };
+      return sdk;
+    }
+
+    async function connect(config, roomCode) {
+      if (!config || !config.apiKey || !config.projectId || !roomCode) {
+        window.onFBStatus("local", "Yerel Mod");
+        return;
+      }
+      window.onFBStatus("connecting", "Bağlanıyor...");
+      try {
+        if (unsub) { unsub(); unsub = null; }
+        const { initializeApp, getApps, getFirestore, doc, onSnapshot, setDoc } = await loadSDK();
+        const existing = getApps().find(a => a.name === "sigarasiz2027");
+        const app = existing || initializeApp(config, "sigarasiz2027");
+        const db = getFirestore(app);
+        docRef = doc(db, "sigarasiz2027_rooms", roomCode);
+
+        unsub = onSnapshot(docRef, (snap) => {
+          window.onFBStatus("live", "Canlı Eşleşme");
+          if (snap.exists()) {
+            window.onFBSnapshot(snap.data());
+          } else {
+            setDoc(docRef, window.getLocalSnapshot ? window.getLocalSnapshot() : {}, { merge: true }).catch(() => {});
+          }
+        }, () => {
+          window.onFBStatus("error", "Firestore İzni / Ağ");
+        });
+      } catch {
+        window.onFBStatus("error", "Bağlanılamadı");
+      }
+    }
+
+    function disconnect() {
+      if (unsub) { unsub(); unsub = null; }
+      docRef = null;
+      window.onFBStatus("local", "Yerel Mod");
+    }
+
+    async function mergePatch(patch) {
+      if (!docRef || !sdk) return;
+      try {
+        await sdk.setDoc(docRef, patch, { merge: true });
+      } catch {
+        window.onFBStatus("error", "Yazma Hatası");
+      }
+    }
+
+    async function replaceAll(fullState) {
+      if (!docRef || !sdk) return;
+      try {
+        await sdk.setDoc(docRef, fullState, { merge: false });
+      } catch {
+        window.onFBStatus("error", "Yazma Hatası");
+      }
+    }
+
+    window.getLocalSnapshot = () => {
+      try { return JSON.parse(localStorage.getItem("sigarasiz2027_state_v1") || "{}"); } catch { return {}; }
+    };
+
+    window.FBBridge.connect = connect;
+    window.FBBridge.disconnect = disconnect;
+    window.FBBridge.mergePatch = mergePatch;
+    window.FBBridge.replaceAll = replaceAll;
+
+    try {
+      const savedCfg = JSON.parse(localStorage.getItem("sigarasiz2027_fbcfg") || "null");
+      const room = localStorage.getItem("sigarasiz2027_room") || "ecefaruk2027";
+      if (savedCfg && savedCfg.apiKey && savedCfg.projectId) {
+        connect(savedCfg, room);
+      } else if (window.DEFAULT_FIREBASE_CONFIG && window.DEFAULT_FIREBASE_CONFIG.apiKey && window.DEFAULT_FIREBASE_CONFIG.projectId) {
+        connect(window.DEFAULT_FIREBASE_CONFIG, room);
+      }
+    } catch {}
+  </script>
+</body>
+</html>
