@@ -598,6 +598,128 @@
     .mt-8 { margin-top: 8px; }
     .divider { height: 1px; background: var(--border); margin: 12px 0; }
     .empty-msg { font-size: 0.8rem; color: var(--muted); text-align: center; padding: 14px 4px; }
+
+    /* Beslenme (eklenen bölüm) */
+    .card-title { gap: 8px; }
+    .badge { white-space: nowrap; }
+    .person-head { gap: 4px; }
+    .person-status { white-space: nowrap; }
+    .icon-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    nav.bottom-nav { padding: 6px 4px calc(8px + env(safe-area-inset-bottom)); }
+    .nav-inner { grid-template-columns: repeat(6, 1fr); gap: 2px; }
+    .nav-btn {
+      padding: 6px 1px;
+      font-size: 0.6rem;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+    }
+    .nav-btn span.ico { font-size: 1.1rem; }
+    .meal-date-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .meal-list { display: flex; flex-direction: column; gap: 8px; }
+    .meal-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      padding: 10px 11px;
+      border-radius: 13px;
+    }
+    .meal-left {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+      flex: 1;
+    }
+    .meal-ico {
+      font-size: 1.15rem;
+      flex-shrink: 0;
+      line-height: 1;
+    }
+    .meal-info { min-width: 0; flex: 1; }
+    .meal-name {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+    .meal-sub {
+      font-size: 0.71rem;
+      color: var(--muted);
+      margin-top: 2px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .meal-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .meal-kcal {
+      font-size: 0.76rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      color: var(--amber);
+      background: var(--amber-soft);
+      padding: 4px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .meal-del {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      font-size: 0.75rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+    }
+    .meal-del:active { background: var(--red-soft); color: var(--red); border-color: rgba(248, 113, 113, 0.35); }
+    .meal-summary-bar {
+      font-size: 0.74rem;
+      color: var(--muted);
+      text-align: center;
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 8px 10px;
+      margin-top: 10px;
+    }
+    .quick-drink-row {
+      display: none;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .quick-drink-row.show { display: flex; }
+    .chip-sm {
+      padding: 5px 10px;
+      font-size: 0.73rem;
+    }
   </style>
 </head>
 <body>
@@ -714,6 +836,105 @@
         </div>
       </div>
       <div class="helper" style="text-align:center;">Bir güne dokunarak ikinizin durumunu veya gün notunu güncelleyebilirsin.</div>
+    </section>
+
+    <!-- BESLENME -->
+    <section id="tab-meals" class="tab-pane">
+      <div class="card">
+        <div class="cal-header" style="margin-bottom:0;">
+          <button id="mealPrev" class="icon-btn" type="button">‹</button>
+          <div id="mealDateTitle" class="cal-title">Bugün</div>
+          <button id="mealNext" class="icon-btn" type="button">›</button>
+        </div>
+        <div class="meal-date-actions">
+          <button id="btnMealToday" class="btn btn-secondary btn-sm" type="button" style="visibility:hidden;">Bugüne Dön</button>
+          <button id="btnOpenMealGoals" class="btn btn-secondary btn-sm" type="button">🎯 Kalori Hedefleri</button>
+        </div>
+      </div>
+
+      <div class="duo-grid">
+        <div class="person-card ece">
+          <div class="person-head">
+            <span class="person-name">Ece</span>
+            <span id="eceMealCount" class="person-status">0 kayıt</span>
+          </div>
+          <div id="eceMealKcal" class="person-big">0 kcal</div>
+          <div class="progress-bar mt-8"><div id="eceMealBar" class="progress-fill" style="width:0%; background:var(--ece);"></div></div>
+          <div id="eceMealMeta" class="person-meta">Hedef: 1.800 kcal</div>
+        </div>
+        <div class="person-card faruk">
+          <div class="person-head">
+            <span class="person-name">Faruk</span>
+            <span id="farukMealCount" class="person-status">0 kayıt</span>
+          </div>
+          <div id="farukMealKcal" class="person-big">0 kcal</div>
+          <div class="progress-bar mt-8"><div id="farukMealBar" class="progress-fill" style="width:0%; background:var(--faruk);"></div></div>
+          <div id="farukMealMeta" class="person-meta">Hedef: 2.200 kcal</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <span>Yediğini / İçtiğini Ekle</span>
+          <span id="mealWhoBadge" class="badge badge-ece">Ece</span>
+        </div>
+
+        <div id="mealTypeChips" class="chip-group" style="margin-bottom:8px;">
+          <button class="chip active" type="button" data-type="food">🍽️ Yiyecek</button>
+          <button class="chip" type="button" data-type="drink">🥤 İçecek</button>
+        </div>
+
+        <div id="mealTimeChips" class="chip-group" style="margin-bottom:10px;">
+          <button class="chip chip-sm active" type="button" data-mtime="Kahvaltı">Kahvaltı</button>
+          <button class="chip chip-sm" type="button" data-mtime="Öğle">Öğle</button>
+          <button class="chip chip-sm" type="button" data-mtime="Akşam">Akşam</button>
+          <button class="chip chip-sm" type="button" data-mtime="Ara Öğün">Ara Öğün</button>
+        </div>
+
+        <div id="quickDrinkRow" class="quick-drink-row">
+          <button class="chip chip-sm" type="button" data-dname="Su" data-damt="1 bardak (250 ml)" data-dcal="0">💧 Su</button>
+          <button class="chip chip-sm" type="button" data-dname="Çay (şekersiz)" data-damt="1 bardak" data-dcal="0">🍵 Çay</button>
+          <button class="chip chip-sm" type="button" data-dname="Türk kahvesi (sade)" data-damt="1 fincan" data-dcal="5">☕ Türk Kahvesi</button>
+          <button class="chip chip-sm" type="button" data-dname="Ayran" data-damt="1 bardak" data-dcal="75">🥛 Ayran</button>
+        </div>
+
+        <div class="field">
+          <label id="mealNameLbl" class="field-lbl">Ne yedin?</label>
+          <input id="mealNameInput" type="text" placeholder="Örn: Omlet, peynir, tam buğday ekmek" />
+        </div>
+
+        <div class="form-grid-2">
+          <div>
+            <label class="field-lbl">Porsiyon / Miktar</label>
+            <input id="mealAmountInput" type="text" placeholder="Örn: 1 tabak" />
+          </div>
+          <div>
+            <label class="field-lbl">Kalori (kcal)</label>
+            <input id="mealCalInput" type="number" min="0" step="1" inputmode="numeric" placeholder="Örn: 350" />
+          </div>
+        </div>
+
+        <button id="btnSaveMeal" class="btn btn-primary btn-full" type="button">➕ Kaydet</button>
+        <div class="helper mt-8" style="margin-bottom:0;">
+          Su, sade çay gibi kalorisiz içeceklerde kalori kutusunu boş bırakabilirsin (0 kcal sayılır).
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <span>Günün Kayıtları</span>
+          <span id="mealDayTotalBadge" class="badge badge-amber">0 kayıt</span>
+        </div>
+        <div id="mealFilterChips" class="chip-group" style="margin-bottom:10px;">
+          <button class="chip chip-sm active" type="button" data-filter="all">Tümü</button>
+          <button class="chip chip-sm" type="button" data-filter="ece">Ece</button>
+          <button class="chip chip-sm" type="button" data-filter="faruk">Faruk</button>
+          <button class="chip chip-sm" type="button" data-filter="food">Yiyecek</button>
+          <button class="chip chip-sm" type="button" data-filter="drink">İçecek</button>
+        </div>
+        <div id="mealList" class="meal-list"></div>
+        <div id="mealFilterSummary" class="meal-summary-bar" style="display:none;"></div>
+      </div>
     </section>
 
     <!-- ÖDÜLLER -->
@@ -852,6 +1073,7 @@
     <div class="nav-inner">
       <button class="nav-btn active" type="button" data-tab="today"><span class="ico">🌙</span>Bugün</button>
       <button class="nav-btn" type="button" data-tab="calendar"><span class="ico">📅</span>Takvim</button>
+      <button class="nav-btn" type="button" data-tab="meals"><span class="ico">🍽️</span>Beslenme</button>
       <button class="nav-btn" type="button" data-tab="rewards"><span class="ico">🎁</span>Ödüller</button>
       <button class="nav-btn" type="button" data-tab="analysis"><span class="ico">📊</span>Analiz</button>
       <button class="nav-btn" type="button" data-tab="settings"><span class="ico">⚙️</span>Ayarlar</button>
@@ -936,6 +1158,27 @@
     </div>
   </div>
 
+  <!-- MODAL: KALORİ HEDEFLERİ -->
+  <div id="mealGoalModal" class="modal-backdrop">
+    <div class="modal">
+      <div class="modal-head">
+        <h3>🎯 Günlük Kalori Hedefleri</h3>
+        <button class="icon-btn" type="button" data-close="mealGoalModal">✕</button>
+      </div>
+      <div class="form-grid-2">
+        <div>
+          <label class="field-lbl" style="color:var(--ece);">Ece (kcal/gün)</label>
+          <input id="eceCalGoalInput" type="number" min="100" step="50" inputmode="numeric" />
+        </div>
+        <div>
+          <label class="field-lbl" style="color:var(--faruk);">Faruk (kcal/gün)</label>
+          <input id="farukCalGoalInput" type="number" min="100" step="50" inputmode="numeric" />
+        </div>
+      </div>
+      <button id="btnSaveMealGoals" class="btn btn-primary btn-full" type="button">Hedefleri Kaydet</button>
+    </div>
+  </div>
+
   <script>
     // İstersen doğrudan buraya Firebase bilgilerini yazıp dosyayı paylaşabilirsin (opsiyonel).
     // Boş bırakırsan uygulama Yerel Mod'da açılır; Ayarlar sekmesinden de yapıştırıp bağlanabilirsin.
@@ -987,6 +1230,8 @@
         },
         days: {},
         cravings: {},
+        meals: {},
+        calorieGoals: { ece: 1800, faruk: 2200 },
         rewards
       };
     }
@@ -1054,6 +1299,8 @@
           },
           days: parsed.days || {},
           cravings: parsed.cravings || {},
+          meals: parsed.meals || {},
+          calorieGoals: { ...def.calorieGoals, ...(parsed.calorieGoals || {}) },
           rewards: { ...def.rewards, ...(parsed.rewards || {}) }
         };
       } catch {
@@ -1071,6 +1318,11 @@
     let editEceVal = "";
     let editFarukVal = "";
     let fbInitialLoaded = false;
+
+    let selectedMealDate = getLocalDateStr();
+    let selectedMealType = "food";
+    let selectedMealTime = "Kahvaltı";
+    let mealFilter = "all";
 
     let toastTimer = null;
     function showToast(msg, color = "#10b981") {
@@ -1096,6 +1348,7 @@
     window.FBBridge = {
       status: "local",
       mergePatch: async () => {},
+      deleteMeal: async () => {},
       replaceAll: async () => {},
       connect: async () => {},
       disconnect: async () => {}
@@ -1142,6 +1395,8 @@
         },
         days: remoteData.days || {},
         cravings: remoteData.cravings || {},
+        meals: remoteData.meals || {},
+        calorieGoals: { ...def.calorieGoals, ...(remoteData.calorieGoals || {}) },
         rewards: { ...def.rewards, ...(remoteData.rewards || {}) }
       };
       saveLocal();
@@ -1413,6 +1668,130 @@
       });
     }
 
+    function syncMealFormUI() {
+      const badge = document.getElementById("mealWhoBadge");
+      badge.textContent = currentWho === "ece" ? "Ece" : "Faruk";
+      badge.className = `badge ${currentWho === "ece" ? "badge-ece" : "badge-faruk"}`;
+
+      document.querySelectorAll("#mealTypeChips .chip").forEach(c => {
+        c.classList.toggle("active", c.dataset.type === selectedMealType);
+      });
+      document.querySelectorAll("#mealTimeChips .chip").forEach(c => {
+        c.classList.toggle("active", c.dataset.mtime === selectedMealTime);
+      });
+      document.querySelectorAll("#mealFilterChips .chip").forEach(c => {
+        c.classList.toggle("active", c.dataset.filter === mealFilter);
+      });
+
+      const isDrink = selectedMealType === "drink";
+      document.getElementById("mealNameLbl").textContent = isDrink ? "Ne içtin?" : "Ne yedin?";
+      document.getElementById("mealNameInput").placeholder = isDrink
+        ? "Örn: Türk kahvesi, su, ayran"
+        : "Örn: Omlet, peynir, tam buğday ekmek";
+      document.getElementById("mealAmountInput").placeholder = isDrink ? "Örn: 1 kupa / 250 ml" : "Örn: 1 tabak";
+      document.getElementById("quickDrinkRow").classList.toggle("show", isDrink);
+
+      const isToday = selectedMealDate === getLocalDateStr();
+      document.getElementById("btnSaveMeal").textContent = isToday
+        ? "➕ Kaydet"
+        : `➕ ${formatTRDate(selectedMealDate)} Gününe Kaydet`;
+    }
+
+    function renderMeals() {
+      const todayStr = getLocalDateStr();
+      const isToday = selectedMealDate === todayStr;
+      document.getElementById("mealDateTitle").textContent = isToday
+        ? `Bugün • ${formatTRDate(selectedMealDate)}`
+        : formatTRDate(selectedMealDate);
+      document.getElementById("btnMealToday").style.visibility = isToday ? "hidden" : "visible";
+
+      syncMealFormUI();
+
+      const dayMeals = Object.values(state.meals || {}).filter(m => m && m.date === selectedMealDate);
+
+      const renderPersonMealCard = (who, colorVar) => {
+        const list = dayMeals.filter(m => m.by === who);
+        const totalKcal = list.reduce((acc, m) => acc + Math.max(0, Number(m.calories) || 0), 0);
+        const foodCnt = list.filter(m => m.type !== "drink").length;
+        const drinkCnt = list.filter(m => m.type === "drink").length;
+        const goal = Math.max(100, Number(state.calorieGoals?.[who]) || (who === "ece" ? 1800 : 2200));
+        const pct = Math.min(100, Math.round((totalKcal / goal) * 100));
+        const diff = Math.round(goal - totalKcal);
+
+        document.getElementById(`${who}MealCount`).textContent = `${list.length} kayıt`;
+        document.getElementById(`${who}MealKcal`).textContent = `${Math.round(totalKcal).toLocaleString("tr-TR")} kcal`;
+        const bar = document.getElementById(`${who}MealBar`);
+        bar.style.width = `${pct}%`;
+        bar.style.background = totalKcal > goal ? "var(--amber)" : colorVar;
+        const remainText = diff >= 0
+          ? `${diff.toLocaleString("tr-TR")} kcal kaldı`
+          : `+${Math.abs(diff).toLocaleString("tr-TR")} kcal aştı`;
+        document.getElementById(`${who}MealMeta`).textContent = `Hedef: ${goal.toLocaleString("tr-TR")} • ${remainText} • ${foodCnt} yiyecek, ${drinkCnt} içecek`;
+      };
+
+      renderPersonMealCard("ece", "var(--ece)");
+      renderPersonMealCard("faruk", "var(--faruk)");
+
+      document.getElementById("mealDayTotalBadge").textContent = `${dayMeals.length} kayıt`;
+
+      let filtered = dayMeals.slice();
+      if (mealFilter === "ece" || mealFilter === "faruk") {
+        filtered = filtered.filter(m => m.by === mealFilter);
+      } else if (mealFilter === "food") {
+        filtered = filtered.filter(m => m.type !== "drink");
+      } else if (mealFilter === "drink") {
+        filtered = filtered.filter(m => m.type === "drink");
+      }
+      filtered.sort((a, b) => (b.ts || 0) - (a.ts || 0));
+
+      const box = document.getElementById("mealList");
+      const summary = document.getElementById("mealFilterSummary");
+      if (filtered.length === 0) {
+        box.innerHTML = `<div class="empty-msg">Bu gün için henüz kayıt yok. Yukarıdan yediğin veya içtiğin bir şeyi ekleyebilirsin.</div>`;
+        summary.style.display = "none";
+      } else {
+        box.innerHTML = filtered.map(m => {
+          const isDrink = m.type === "drink";
+          const ico = isDrink ? "🥤" : "🍽️";
+          const dotColor = m.by === "ece" ? "var(--ece)" : "var(--faruk)";
+          const whoName = m.by === "ece" ? "Ece" : "Faruk";
+          const dt = new Date(m.ts || 0);
+          const timeStr = isNaN(dt.getTime()) || !m.ts ? "" : dt.toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit" });
+          const subParts = [whoName, m.mealTime || (isDrink ? "İçecek" : "Öğün")];
+          if (m.amount) subParts.push(m.amount);
+          if (timeStr) subParts.push(timeStr);
+          const kcalVal = Math.max(0, Math.round(Number(m.calories) || 0));
+
+          return `<div class="meal-item">
+            <div class="meal-left">
+              <span class="meal-ico">${ico}</span>
+              <div class="meal-info">
+                <div class="meal-name">
+                  <span style="width:7px;height:7px;border-radius:50%;background:${dotColor};flex-shrink:0;"></span>
+                  <span style="min-width:0;overflow:hidden;text-overflow:ellipsis;">${esc(m.name)}</span>
+                </div>
+                <div class="meal-sub">${esc(subParts.join(" • "))}</div>
+              </div>
+            </div>
+            <div class="meal-right">
+              <span class="meal-kcal">${kcalVal.toLocaleString("tr-TR")} kcal</span>
+              <button class="meal-del" type="button" data-del-meal="${esc(m.id)}" title="Sil">✕</button>
+            </div>
+          </div>`;
+        }).join("");
+
+        box.querySelectorAll("[data-del-meal]").forEach(btn => {
+          btn.addEventListener("click", () => deleteMeal(btn.dataset.delMeal));
+        });
+
+        const sumFood = filtered.filter(m => m.type !== "drink").reduce((a, m) => a + Math.max(0, Number(m.calories) || 0), 0);
+        const sumDrink = filtered.filter(m => m.type === "drink").reduce((a, m) => a + Math.max(0, Number(m.calories) || 0), 0);
+        const sumAll = Math.round(sumFood + sumDrink);
+        summary.style.display = "block";
+        summary.textContent = `Toplam: ${sumAll.toLocaleString("tr-TR")} kcal (Yiyecek: ${Math.round(sumFood).toLocaleString("tr-TR")} • İçecek: ${Math.round(sumDrink).toLocaleString("tr-TR")})`;
+      }
+    }
+
     function renderRewards() {
       const list = document.getElementById("rewardList");
       let doneCount = 0;
@@ -1525,6 +1904,7 @@
       renderHeader();
       renderToday();
       renderCalendar();
+      renderMeals();
       renderRewards();
       renderAnalysis();
       updateCountdown();
@@ -1582,6 +1962,81 @@
         const msg = `Az önce sigara isteğini atlattım 💪 (${selectedTrigger}${note ? " - " + note : ""})!`;
         openWhatsApp(msg);
       }
+    }
+
+    function saveMeal() {
+      const name = document.getElementById("mealNameInput").value.trim();
+      if (!name) {
+        showToast(selectedMealType === "drink" ? "Ne içtiğini yaz" : "Ne yediğini yaz", "#f87171");
+        return;
+      }
+      const amount = document.getElementById("mealAmountInput").value.trim();
+      const rawCal = document.getElementById("mealCalInput").value.trim();
+      const calories = rawCal === "" ? 0 : Math.max(0, Math.round(Number(rawCal) || 0));
+      const id = `m_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
+      const entry = {
+        id,
+        by: currentWho,
+        date: selectedMealDate,
+        ts: Date.now(),
+        type: selectedMealType,
+        mealTime: selectedMealTime,
+        name,
+        amount,
+        calories
+      };
+      if (!state.meals) state.meals = {};
+      state.meals[id] = entry;
+      const whoName = currentWho === "ece" ? "Ece" : "Faruk";
+      const evt = makeEvent("meal", `${whoName} ekledi: ${name} (${calories} kcal) ${selectedMealType === "drink" ? "🥤" : "🍽️"}`);
+      state.lastEvent = evt;
+      state.updatedAt = Date.now();
+      saveLocal();
+      localStorage.setItem(LS_LAST_EVT, evt.id);
+
+      document.getElementById("mealNameInput").value = "";
+      document.getElementById("mealAmountInput").value = "";
+      document.getElementById("mealCalInput").value = "";
+
+      renderMeals();
+      showToast(`Kaydedildi (${calories.toLocaleString("tr-TR")} kcal)`);
+      window.FBBridge.mergePatch({
+        meals: { [id]: entry },
+        lastEvent: evt,
+        updatedAt: state.updatedAt
+      });
+    }
+
+    function deleteMeal(id) {
+      if (!id || !state.meals || !state.meals[id]) return;
+      if (!confirm("Bu kaydı silmek istiyor musun?")) return;
+      delete state.meals[id];
+      state.updatedAt = Date.now();
+      saveLocal();
+      renderMeals();
+      showToast("Kayıt silindi");
+      window.FBBridge.deleteMeal(id);
+    }
+
+    function openMealGoalModal() {
+      document.getElementById("eceCalGoalInput").value = state.calorieGoals?.ece ?? 1800;
+      document.getElementById("farukCalGoalInput").value = state.calorieGoals?.faruk ?? 2200;
+      document.getElementById("mealGoalModal").classList.add("open");
+    }
+
+    function saveMealGoals() {
+      const eceGoal = Math.max(100, Math.round(Number(document.getElementById("eceCalGoalInput").value) || 1800));
+      const farukGoal = Math.max(100, Math.round(Number(document.getElementById("farukCalGoalInput").value) || 2200));
+      state.calorieGoals = { ece: eceGoal, faruk: farukGoal };
+      state.updatedAt = Date.now();
+      saveLocal();
+      closeModal("mealGoalModal");
+      renderMeals();
+      showToast("Kalori hedefleri kaydedildi");
+      window.FBBridge.mergePatch({
+        calorieGoals: state.calorieGoals,
+        updatedAt: state.updatedAt
+      });
     }
 
     function openDayModal(dateStr) {
@@ -1666,6 +2121,7 @@
       if (tabName === "settings") renderSettingsFields();
       if (tabName === "analysis") renderAnalysis();
       if (tabName === "calendar") renderCalendar();
+      if (tabName === "meals") renderMeals();
       if (tabName === "rewards") renderRewards();
     }
 
@@ -1766,6 +2222,49 @@
     });
     document.getElementById("btnSaveCraving").addEventListener("click", () => saveCraving(false));
     document.getElementById("btnSaveCravingWA").addEventListener("click", () => saveCraving(true));
+
+    // Beslenme eventleri
+    document.getElementById("mealPrev").addEventListener("click", () => {
+      selectedMealDate = addDays(selectedMealDate, -1);
+      renderMeals();
+    });
+    document.getElementById("mealNext").addEventListener("click", () => {
+      selectedMealDate = addDays(selectedMealDate, 1);
+      renderMeals();
+    });
+    document.getElementById("btnMealToday").addEventListener("click", () => {
+      selectedMealDate = getLocalDateStr();
+      renderMeals();
+    });
+    document.getElementById("btnOpenMealGoals").addEventListener("click", openMealGoalModal);
+    document.getElementById("btnSaveMealGoals").addEventListener("click", saveMealGoals);
+    document.getElementById("btnSaveMeal").addEventListener("click", saveMeal);
+
+    document.querySelectorAll("#mealTypeChips .chip").forEach(c => {
+      c.addEventListener("click", () => {
+        selectedMealType = c.dataset.type;
+        syncMealFormUI();
+      });
+    });
+    document.querySelectorAll("#mealTimeChips .chip").forEach(c => {
+      c.addEventListener("click", () => {
+        selectedMealTime = c.dataset.mtime;
+        syncMealFormUI();
+      });
+    });
+    document.querySelectorAll("#quickDrinkRow .chip").forEach(c => {
+      c.addEventListener("click", () => {
+        document.getElementById("mealNameInput").value = c.dataset.dname || "";
+        document.getElementById("mealAmountInput").value = c.dataset.damt || "";
+        document.getElementById("mealCalInput").value = c.dataset.dcal || "0";
+      });
+    });
+    document.querySelectorAll("#mealFilterChips .chip").forEach(c => {
+      c.addEventListener("click", () => {
+        mealFilter = c.dataset.filter;
+        renderMeals();
+      });
+    });
 
     document.querySelectorAll("#dayEceChoices .chip").forEach(c => c.addEventListener("click", () => { editEceVal = c.dataset.val; syncDayChips(); }));
     document.querySelectorAll("#dayFarukChoices .chip").forEach(c => c.addEventListener("click", () => { editFarukVal = c.dataset.val; syncDayChips(); }));
@@ -1911,6 +2410,18 @@
       }
     }
 
+    async function deleteMeal(id) {
+      if (!docRef || !sdk || !id) return;
+      try {
+        await sdk.setDoc(docRef, {
+          meals: { [id]: sdk.deleteField() },
+          updatedAt: Date.now()
+        }, { merge: true });
+      } catch {
+        window.onFBStatus("error", "Yazma Hatası");
+      }
+    }
+
     async function replaceAll(fullState) {
       if (!docRef || !sdk) return;
       try {
@@ -1927,6 +2438,7 @@
     window.FBBridge.connect = connect;
     window.FBBridge.disconnect = disconnect;
     window.FBBridge.mergePatch = mergePatch;
+    window.FBBridge.deleteMeal = deleteMeal;
     window.FBBridge.replaceAll = replaceAll;
 
     // Kayıtlı config varsa otomatik bağlan
