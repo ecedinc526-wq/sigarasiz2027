@@ -4,14 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Sigarasız 2027" />
   <meta name="theme-color" content="#0f1419" />
-  <link rel="manifest" href="./manifest.json" />
-  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
-  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
-  <link rel="icon" type="image/png" sizes="512x512" href="./icon-512.png" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%230f1419'/%3E%3Ccircle cx='64' cy='64' r='44' fill='%2310b981' opacity='0.18'/%3E%3Cpath d='M42 66l14 14 30-32' stroke='%2334d399' stroke-width='10' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E" />
   <title>Sigarasız 2027 • Ece &amp; Faruk</title>
   <style>
     :root {
@@ -32,6 +28,7 @@
       --amber-soft: rgba(251, 191, 36, 0.14);
       --red: #f87171;
       --red-soft: rgba(248, 113, 113, 0.14);
+      --wa: #25d366;
       --radius: 18px;
       --nav-h: 70px;
     }
@@ -181,6 +178,8 @@
     }
     .badge-green { background: var(--green-soft); color: var(--green); }
     .badge-amber { background: var(--amber-soft); color: var(--amber); }
+    .badge-ece { background: var(--ece-soft); color: var(--ece); }
+    .badge-faruk { background: var(--faruk-soft); color: var(--faruk); }
     .badge-red { background: var(--red-soft); color: var(--red); }
 
     .duo-grid {
@@ -315,6 +314,7 @@
     .feed-text { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .feed-time { color: var(--muted); font-size: 0.72rem; white-space: nowrap; }
 
+    /* Takvim */
     .cal-header {
       display: flex;
       align-items: center;
@@ -378,6 +378,7 @@
     }
     .legend span { display: inline-flex; align-items: center; gap: 5px; }
 
+    /* Ödüller */
     .reward-item {
       background: var(--bg-elev);
       border: 1px solid var(--border);
@@ -429,6 +430,7 @@
       margin-top: 5px;
     }
 
+    /* Formlar */
     label.field-lbl {
       display: block;
       font-size: 0.75rem;
@@ -458,6 +460,7 @@
     }
     .field { margin-bottom: 9px; }
 
+    /* Analiz barları */
     .trigger-row { margin-bottom: 9px; }
     .trigger-top {
       display: flex;
@@ -466,6 +469,7 @@
       margin-bottom: 4px;
     }
 
+    /* Alt Navigasyon */
     nav.bottom-nav {
       position: fixed;
       left: 0;
@@ -502,6 +506,7 @@
     .nav-btn span.ico { font-size: 1.15rem; line-height: 1; }
     .nav-btn.active { color: var(--green); background: var(--green-soft); }
 
+    /* Modallar */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -647,7 +652,7 @@
             <span id="eceTodayStatus" class="person-status">Bekliyor</span>
           </div>
           <div id="eceStreak" class="person-big">0 gün</div>
-          <div id="eceMiniMeta" class="person-meta">0 TL • 0 direniş</div>
+          <div id="eceMiniMeta" class="person-meta">0 TL birikim • 0 direniş</div>
         </div>
         <div class="person-card faruk">
           <div class="person-head">
@@ -655,7 +660,7 @@
             <span id="farukTodayStatus" class="person-status">Bekliyor</span>
           </div>
           <div id="farukStreak" class="person-big">0 gün</div>
-          <div id="farukMiniMeta" class="person-meta">0 TL • 0 direniş</div>
+          <div id="farukMiniMeta" class="person-meta">0 TL birikim • 0 direniş</div>
         </div>
       </div>
 
@@ -694,7 +699,7 @@
       <div class="card">
         <div class="cal-header">
           <button id="calPrev" class="icon-btn" type="button">‹</button>
-          <div id="calTitle" class="cal-title">Ocak 2027</div>
+          <div id="calTitle" class="cal-title">Aralık 2026</div>
           <button id="calNext" class="icon-btn" type="button">›</button>
         </div>
         <div class="cal-weekdays">
@@ -825,7 +830,7 @@
           <button id="btnDisconnectFB" class="btn btn-secondary btn-sm" type="button">Yerel Moda Dön</button>
         </div>
         <p class="helper mt-8" style="margin-bottom:0;">
-          Firebase Console &gt; Proje Ayarları &gt; Web uygulaması kısmındaki config kodunu yukarı yapıştırmanız yeterli; bu cihaza kaydedilir ve iki telefon canlı eşleşir.
+          ntfy kullanılmıyor. Firebase Console &gt; Proje Ayarları &gt; Web uygulaması kısmındaki config kodunu yukarı yapıştırmanız yeterli; cihaz tarayıcısına kaydedilir.
         </p>
       </div>
 
@@ -837,7 +842,7 @@
         </div>
         <input id="importFile" type="file" accept="application/json" style="display:none;" />
         <div class="divider"></div>
-        <button id="btnReset" class="btn btn-danger btn-full btn-sm" type="button">Bu Cihazdaki Yerel Veriyi Sıfırla</button>
+        <button id="btnReset" class="btn btn-danger btn-full btn-sm" type="button">Bu Cihazdaki Verileri Sıfırla</button>
       </div>
     </section>
   </div>
@@ -884,7 +889,7 @@
   <div id="dayModal" class="modal-backdrop">
     <div class="modal">
       <div class="modal-head">
-        <h3 id="dayModalTitle">1 Ocak 2027</h3>
+        <h3 id="dayModalTitle">28 Aralık 2026</h3>
         <button class="icon-btn" type="button" data-close="dayModal">✕</button>
       </div>
       <div class="field">
@@ -932,9 +937,9 @@
   </div>
 
   <script>
-    // İstersen GitHub'a yüklemeden önce Firebase bilgilerini buraya gömebilirsin (opsiyonel).
-    // Boş bırakırsan Yerel Mod'da açılır; Ayarlar sekmesinden yapıştırıp da bağlanabilirsin.
-    window.DEFAULT_FIREBASE_CONFIG = {
+    // İstersen doğrudan buraya Firebase bilgilerini yazıp dosyayı paylaşabilirsin (opsiyonel).
+    // Boş bırakırsan uygulama Yerel Mod'da açılır; Ayarlar sekmesinden de yapıştırıp bağlanabilirsin.
+    const DEFAULT_FIREBASE_CONFIG = {
       apiKey: "",
       authDomain: "",
       projectId: "",
@@ -950,9 +955,8 @@
     const LS_LAST_EVT = "sigarasiz2027_last_evt";
 
     const MONTHS_TR = ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"];
-    const MONTHS_SHORT_TR = ["Oca", "Şub", "Mar", "Nis", "May", "Haz", "Tem", "Ağu", "Eyl", "Eki", "Kas", "Ara"];
-    const MONTHS_LETTER = ["O", "Ş", "M", "N", "M", "H", "T", "A", "E", "E", "K", "A"];
-    const START_DATE = "2027-01-01";
+    const MONTHS_SHORT = ["O", "Ş", "M", "N", "M", "H", "T", "A", "E", "E", "K", "A"];
+    const START_DATE = "2026-12-28";
     const RITUAL_HOUR = 23;
     const RITUAL_MIN = 0;
 
@@ -1014,11 +1018,6 @@
       return `${d} ${MONTHS_TR[m - 1]} ${y}`;
     }
 
-    function formatShortDate(dateStr) {
-      const [, m, d] = dateStr.split("-").map(Number);
-      return `${d} ${MONTHS_SHORT_TR[m - 1]}`;
-    }
-
     function formatTL(val) {
       return Math.round(val).toLocaleString("tr-TR") + " TL";
     }
@@ -1063,12 +1062,10 @@
     }
 
     let state = loadState();
-    let currentWho = "ece";
-    try {
-      currentWho = localStorage.getItem(LS_WHO) === "faruk" ? "faruk" : "ece";
-    } catch {}
-    let calYear = 2027;
-    let calMonth = 0;
+    let currentWho = localStorage.getItem(LS_WHO) === "faruk" ? "faruk" : "ece";
+    const _nowInit = new Date();
+    let calYear = _nowInit.getFullYear();
+    let calMonth = _nowInit.getMonth();
     let selectedTrigger = "Kahve sonrası";
     let editingDate = null;
     let editEceVal = "";
@@ -1087,7 +1084,7 @@
     }
 
     function saveLocal() {
-      try { localStorage.setItem(LS_STATE, JSON.stringify(state)); } catch {}
+      localStorage.setItem(LS_STATE, JSON.stringify(state));
     }
 
     function openWhatsApp(text) {
@@ -1095,6 +1092,7 @@
       window.open(url, "_blank", "noopener,noreferrer");
     }
 
+    // Firestore köprüsü (modül betiği bağlar)
     window.FBBridge = {
       status: "local",
       mergePatch: async () => {},
@@ -1134,8 +1132,7 @@
     window.onFBSnapshot = function(remoteData) {
       if (!remoteData) return;
       const def = defaultState();
-      let prevLast = null;
-      try { prevLast = localStorage.getItem(LS_LAST_EVT); } catch {}
+      const prevLast = localStorage.getItem(LS_LAST_EVT);
       state = {
         ...def,
         ...remoteData,
@@ -1149,12 +1146,13 @@
       };
       saveLocal();
 
+      // Partnerin canlı hareketi geldiyse uygulama içi toast göster
       const evt = state.lastEvent;
       if (evt && evt.id) {
         if (fbInitialLoaded && evt.id !== prevLast && evt.by !== currentWho) {
           showToast(evt.text);
         }
-        try { localStorage.setItem(LS_LAST_EVT, evt.id); } catch {}
+        localStorage.setItem(LS_LAST_EVT, evt.id);
       }
       fbInitialLoaded = true;
       document.getElementById("lastSyncLbl").textContent = "Az önce eşitlendi";
@@ -1169,7 +1167,7 @@
         if (direct && direct.apiKey && direct.projectId) return direct;
       } catch {}
       const getVal = (key) => {
-        const m = text.match(new RegExp(`["']?${key}["']?\s*:\s*["']([^"']+)["']`));
+        const m = text.match(new RegExp(`["']?${key}["']?\\s*:\\s*["']([^"']+)["']`));
         return m ? m[1].trim() : "";
       };
       const cfg = {
@@ -1185,19 +1183,20 @@
     }
 
     function getActiveFBConfig() {
-      try {
-        const saved = localStorage.getItem(LS_FBCFG);
-        if (saved) {
+      const saved = localStorage.getItem(LS_FBCFG);
+      if (saved) {
+        try {
           const parsed = JSON.parse(saved);
           if (parsed && parsed.apiKey && parsed.projectId) return parsed;
-        }
-      } catch {}
-      if (window.DEFAULT_FIREBASE_CONFIG.apiKey && window.DEFAULT_FIREBASE_CONFIG.projectId) {
-        return window.DEFAULT_FIREBASE_CONFIG;
+        } catch {}
+      }
+      if (DEFAULT_FIREBASE_CONFIG.apiKey && DEFAULT_FIREBASE_CONFIG.projectId) {
+        return DEFAULT_FIREBASE_CONFIG;
       }
       return null;
     }
 
+    // Hesaplamalar
     function getStats(who) {
       const profile = state.profiles[who];
       const dCost = dailyCost(profile);
@@ -1245,6 +1244,7 @@
       return { ece, faruk, savings };
     }
 
+    // UI Render
     function renderHeader() {
       document.querySelectorAll(".who-btn").forEach(btn => {
         btn.classList.toggle("active", btn.dataset.who === currentWho);
@@ -1290,26 +1290,22 @@
       document.getElementById("kpiAvoided").textContent = Math.round(eceStats.avoided + farukStats.avoided).toLocaleString("tr-TR");
       document.getElementById("kpiCravings").textContent = String(eceStats.cravings + farukStats.cravings);
 
+      // Son hareketler akışı
       const items = [];
       Object.values(state.cravings).forEach(c => {
         if (!c) return;
-        const dt = new Date(c.ts || 0);
-        const timeStr = isNaN(dt.getTime()) ? "" : dt.toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit" });
         items.push({
           ts: c.ts || 0,
           by: c.by,
-          label: timeStr,
           text: `${c.by === "ece" ? "Ece" : "Faruk"} isteği atlattı: ${c.trigger}${c.note ? " (" + c.note + ")" : ""}`
         });
       });
       Object.entries(state.days).forEach(([d, v]) => {
         if (!v) return;
-        const baseTs = new Date(d + "T23:00:00").getTime();
-        const shortD = formatShortDate(d);
-        if (v.ece === "clean") items.push({ ts: baseTs, by: "ece", label: shortD, text: `Ece ${shortD} gününü temiz kapattı` });
-        if (v.faruk === "clean") items.push({ ts: baseTs, by: "faruk", label: shortD, text: `Faruk ${shortD} gününü temiz kapattı` });
-        if (v.ece === "slip") items.push({ ts: baseTs, by: "ece", label: shortD, text: `Ece ${shortD} günü kayma girdi` });
-        if (v.faruk === "slip") items.push({ ts: baseTs, by: "faruk", label: shortD, text: `Faruk ${shortD} günü kayma girdi` });
+        if (v.ece === "clean") items.push({ ts: new Date(d + "T23:00:00").getTime(), by: "ece", text: `Ece ${formatTRDate(d)} gününü temiz kapattı` });
+        if (v.faruk === "clean") items.push({ ts: new Date(d + "T23:00:00").getTime(), by: "faruk", text: `Faruk ${formatTRDate(d)} gününü temiz kapattı` });
+        if (v.ece === "slip") items.push({ ts: new Date(d + "T23:00:00").getTime(), by: "ece", text: `Ece ${formatTRDate(d)} günü kayma girdi` });
+        if (v.faruk === "slip") items.push({ ts: new Date(d + "T23:00:00").getTime(), by: "faruk", text: `Faruk ${formatTRDate(d)} günü kayma girdi` });
       });
       items.sort((a, b) => b.ts - a.ts);
 
@@ -1318,13 +1314,15 @@
         feed.innerHTML = `<div class="empty-msg">Henüz kayıt yok. İlk tikini veya ilk direnişini ekleyerek başlayın!</div>`;
       } else {
         feed.innerHTML = items.slice(0, 7).map(it => {
+          const dt = new Date(it.ts);
+          const timeStr = isNaN(dt.getTime()) ? "" : dt.toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit" });
           const dotColor = it.by === "ece" ? "var(--ece)" : "var(--faruk)";
           return `<div class="feed-item">
             <div class="feed-left">
               <span style="width:8px;height:8px;border-radius:50%;background:${dotColor};flex-shrink:0;"></span>
               <span class="feed-text">${esc(it.text)}</span>
             </div>
-            <span class="feed-time">${esc(it.label)}</span>
+            <span class="feed-time">${esc(timeStr)}</span>
           </div>`;
         }).join("");
       }
@@ -1362,7 +1360,7 @@
         badge.textContent = "Zamanı Geldi";
         badge.className = "badge badge-green";
         timeEl.textContent = "Tik Bekliyor!";
-        subEl.textContent = "Bugünü sigarasız tamamladıysan işaretle ve partnerine haber ver";
+        subEl.textContent = "Bugünü sigarasız tamamladıysan işaretle ve Faruk/Ece'ye haber ver";
         card.classList.add("pulse");
       } else {
         if (now >= target) target.setDate(target.getDate() + 1);
@@ -1389,7 +1387,7 @@
       const grid = document.getElementById("calGrid");
       const first = new Date(calYear, calMonth, 1);
       const daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
-      const startPad = (first.getDay() + 6) % 7;
+      const startPad = (first.getDay() + 6) % 7; // Pazartesi = 0
       const todayStr = getLocalDateStr();
 
       let html = "";
@@ -1472,7 +1470,7 @@
         const fh = Math.round((ms.faruk / maxDays) * 114);
         s += `<rect x="${x}" y="${140 - eh}" width="9" height="${Math.max(eh, 2)}" rx="3" fill="#f472b6" opacity="${eh ? 1 : 0.25}"/>`;
         s += `<rect x="${x + 11}" y="${140 - fh}" width="9" height="${Math.max(fh, 2)}" rx="3" fill="#60a5fa" opacity="${fh ? 1 : 0.25}"/>`;
-        s += `<text x="${x + 10}" y="158" text-anchor="middle" fill="#94a3b8" font-size="10" font-weight="700">${MONTHS_LETTER[i]}</text>`;
+        s += `<text x="${x + 10}" y="158" text-anchor="middle" fill="#94a3b8" font-size="10" font-weight="700">${MONTHS_SHORT[i]}</text>`;
       }
       svg.innerHTML = s;
 
@@ -1516,9 +1514,7 @@
       document.getElementById("farukPrice").value = f.packPrice ?? 85;
       document.getElementById("farukPackSize").value = f.packSize ?? 20;
       document.getElementById("farukDaily").value = f.dailyCount ?? 20;
-      let room = "ecefaruk2027";
-      try { room = localStorage.getItem(LS_ROOM) || "ecefaruk2027"; } catch {}
-      document.getElementById("roomCodeInput").value = room;
+      document.getElementById("roomCodeInput").value = localStorage.getItem(LS_ROOM) || "ecefaruk2027";
       const cfg = getActiveFBConfig();
       if (cfg) {
         document.getElementById("fbConfigPaste").value = JSON.stringify(cfg, null, 2);
@@ -1534,6 +1530,7 @@
       updateCountdown();
     }
 
+    // Veri güncelleme fonksiyonları
     function toggleTodayClean() {
       const today = getLocalDateStr();
       const cur = state.days[today]?.[currentWho] === "clean" ? "" : "clean";
@@ -1544,7 +1541,7 @@
       state.lastEvent = evt;
       state.updatedAt = Date.now();
       saveLocal();
-      try { localStorage.setItem(LS_LAST_EVT, evt.id); } catch {}
+      localStorage.setItem(LS_LAST_EVT, evt.id);
       renderAll();
       showToast(cur === "clean" ? "Harika! Bugün temiz işaretlendi 🎉" : "İşaret geri alındı");
       window.FBBridge.mergePatch({
@@ -1571,7 +1568,7 @@
       state.lastEvent = evt;
       state.updatedAt = Date.now();
       saveLocal();
-      try { localStorage.setItem(LS_LAST_EVT, evt.id); } catch {}
+      localStorage.setItem(LS_LAST_EVT, evt.id);
       document.getElementById("cravingNote").value = "";
       closeModal("cravingModal");
       renderAll();
@@ -1612,7 +1609,7 @@
       state.lastEvent = evt;
       state.updatedAt = Date.now();
       saveLocal();
-      try { localStorage.setItem(LS_LAST_EVT, evt.id); } catch {}
+      localStorage.setItem(LS_LAST_EVT, evt.id);
       closeModal("dayModal");
       renderAll();
       showToast("Gün güncellendi");
@@ -1630,7 +1627,7 @@
       state.lastEvent = evt;
       state.updatedAt = Date.now();
       saveLocal();
-      try { localStorage.setItem(LS_LAST_EVT, evt.id); } catch {}
+      localStorage.setItem(LS_LAST_EVT, evt.id);
       renderRewards();
       window.FBBridge.mergePatch({
         rewards: { [idxStr]: state.rewards[idxStr] },
@@ -1677,6 +1674,7 @@
       if (id === "breathModal") stopBreath();
     }
 
+    // 4-4-4-4 Nefes
     let breathTimer = null;
     let breathRunning = false;
     const breathPhases = [
@@ -1727,12 +1725,13 @@
       }, 1000);
     }
 
+    // Event bağlantıları
     document.querySelectorAll(".nav-btn").forEach(b => b.addEventListener("click", () => switchTab(b.dataset.tab)));
     document.getElementById("syncPill").addEventListener("click", () => switchTab("settings"));
     document.querySelectorAll(".who-btn").forEach(b => {
       b.addEventListener("click", () => {
         currentWho = b.dataset.who;
-        try { localStorage.setItem(LS_WHO, currentWho); } catch {}
+        localStorage.setItem(LS_WHO, currentWho);
         renderAll();
       });
     });
@@ -1790,16 +1789,14 @@
       if (!room) { showToast("Geçerli bir oda kodu gir", "#f87171"); return; }
       const cfg = parseFirebaseConfig(document.getElementById("fbConfigPaste").value);
       if (!cfg) { showToast("Firebase config okunamadı", "#f87171"); return; }
-      try {
-        localStorage.setItem(LS_ROOM, room);
-        localStorage.setItem(LS_FBCFG, JSON.stringify(cfg));
-      } catch {}
+      localStorage.setItem(LS_ROOM, room);
+      localStorage.setItem(LS_FBCFG, JSON.stringify(cfg));
       window.FBBridge.connect(cfg, room);
       showToast("Firebase bağlantısı başlatıldı");
     });
 
     document.getElementById("btnDisconnectFB").addEventListener("click", () => {
-      try { localStorage.removeItem(LS_FBCFG); } catch {}
+      localStorage.removeItem(LS_FBCFG);
       window.FBBridge.disconnect();
       showToast("Yerel moda geçildi");
     });
@@ -1841,23 +1838,17 @@
     });
 
     document.getElementById("btnReset").addEventListener("click", () => {
-      if (!confirm("Bu cihazdaki yerel veriler silinecek (Firebase odasındaki veriler korunur). Emin misin?")) return;
-      try { localStorage.removeItem(LS_STATE); } catch {}
+      if (!confirm("Bu cihazdaki tüm yerel veriler silinecek. Emin misin?")) return;
+      localStorage.removeItem(LS_STATE);
       state = defaultState();
       renderAll();
       showToast("Yerel veriler sıfırlandı");
     });
 
+    // Başlangıç
     renderAll();
     renderSettingsFields();
     setInterval(updateCountdown, 1000);
-
-    // GitHub Pages / HTTPS üzerinde hafif Service Worker kaydı
-    if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")) {
-      window.addEventListener("load", () => {
-        navigator.serviceWorker.register("./sw.js").catch(() => {});
-      });
-    }
   </script>
 
   <script type="module">
@@ -1894,6 +1885,7 @@
           if (snap.exists()) {
             window.onFBSnapshot(snap.data());
           } else {
+            // İlk açılışta odayı mevcut yerel veriyle oluştur
             setDoc(docRef, window.getLocalSnapshot ? window.getLocalSnapshot() : {}, { merge: true }).catch(() => {});
           }
         }, () => {
@@ -1937,13 +1929,14 @@
     window.FBBridge.mergePatch = mergePatch;
     window.FBBridge.replaceAll = replaceAll;
 
+    // Kayıtlı config varsa otomatik bağlan
     try {
       const savedCfg = JSON.parse(localStorage.getItem("sigarasiz2027_fbcfg") || "null");
       const room = localStorage.getItem("sigarasiz2027_room") || "ecefaruk2027";
       if (savedCfg && savedCfg.apiKey && savedCfg.projectId) {
         connect(savedCfg, room);
-      } else if (window.DEFAULT_FIREBASE_CONFIG && window.DEFAULT_FIREBASE_CONFIG.apiKey && window.DEFAULT_FIREBASE_CONFIG.projectId) {
-        connect(window.DEFAULT_FIREBASE_CONFIG, room);
+      } else if (typeof DEFAULT_FIREBASE_CONFIG !== "undefined" && DEFAULT_FIREBASE_CONFIG.apiKey && DEFAULT_FIREBASE_CONFIG.projectId) {
+        connect(DEFAULT_FIREBASE_CONFIG, room);
       }
     } catch {}
   </script>
